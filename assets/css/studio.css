@@ -227,3 +227,39 @@ html[data-theme=dark] .studio.study-page .action-primary,html[data-theme=dark] .
 
 .studio .nav-actions button svg{width:19px;height:19px;display:block;pointer-events:none}
 @media(max-width:760px){.studio .nav-actions button svg{width:17px;height:17px}}
+
+/* New case studies: authentic report thumbnails, data-backed interactive evidence. */
+.studio .project-visual.thumbnail-visual img{display:block;width:100%;height:120px;object-fit:contain;background:#f4f7fa;border-radius:5px;margin:8px 0;border:1px solid #304e60}
+.studio .project-visual.thumbnail-visual .top-label{flex-wrap:wrap}
+.studio .analytical-case .section-head{margin-bottom:25px}
+.studio .analytical-case .project-intro h1{max-width:1050px}
+.studio .preview-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:13px;margin-block:24px}
+.studio .preview-kpi{padding:18px;background:var(--studio-card);border:1px solid var(--studio-line);border-top:3px solid var(--studio-cyan);border-radius:9px;min-width:0}
+.studio .preview-kpi span{display:block;color:var(--studio-muted);font-size:.8rem;font-weight:650;margin-bottom:6px}
+.studio .preview-kpi strong{font-size:clamp(1.3rem,2.1vw,2.12rem);font-weight:780;letter-spacing:-.045em;color:var(--studio-accent);overflow-wrap:anywhere}
+.studio .case-interpretation{color:var(--studio-muted);max-width:920px;line-height:1.83;font-size:1.03rem}
+.studio .analytic-explorer{padding:clamp(13px,2.3vw,28px);background:var(--studio-card);border:1px solid var(--studio-line);box-shadow:var(--studio-shadow);border-radius:14px}
+.studio .preview-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+.studio .preview-filter{flex:1;min-width:130px;display:grid;gap:7px;color:var(--studio-muted);font-size:.8rem;font-weight:700}
+.studio .preview-filter select{width:100%;padding:10px 12px;min-height:43px;color:var(--studio-text);background:var(--studio-bg);border:1px solid var(--studio-line);border-radius:7px;font:inherit}
+.studio .preview-reset{color:var(--studio-accent);background:var(--studio-card);border:1px solid var(--studio-line);padding:9px 15px;font-size:.81rem;font-weight:700;border-radius:7px;min-height:43px}
+.studio .preview-bars{border:1px solid var(--studio-line);border-radius:11px;padding:19px;background:var(--studio-bg)}
+.studio .preview-bars h3{margin-bottom:16px}
+.studio .preview-bar-row{display:grid;grid-template-columns:minmax(75px,130px) minmax(0,1fr) minmax(95px,130px);gap:13px;align-items:center;padding-block:8px}
+.studio .preview-bar-label{color:var(--studio-muted);font-size:.87rem}
+.studio .preview-bar-track{height:18px;background:var(--studio-soft);border-radius:4px;position:relative;overflow:hidden}
+.studio .preview-zero{height:100%;width:1px;background:var(--studio-muted);position:absolute;z-index:2}
+.studio .preview-bar-fill{height:100%;background:var(--studio-cyan);position:absolute;top:0;border-radius:3px}
+.studio .preview-bar-fill.negative{background:#e5ad65}
+.studio .preview-bar-number{text-align:right;font-size:.88rem;font-variant-numeric:tabular-nums}
+.studio .preview-status{font-size:.77rem;margin:13px 0 0;color:var(--studio-muted)}
+.studio .case-figure{margin:15px 0 28px;background:var(--studio-card);border:1px solid var(--studio-line);border-radius:12px;overflow:hidden}
+.studio .case-figure img{width:100%;height:auto;display:block}
+.studio .case-figure figcaption{padding:10px 15px;font-size:.81rem;color:var(--studio-muted)}
+.studio .method-card{padding:24px;border:1px solid var(--studio-line);background:var(--studio-card);border-radius:12px}
+.studio .method-card h3{margin-bottom:15px}
+.studio .method-card p,.studio .method-card li{color:var(--studio-muted);font-size:.94rem;line-height:1.7}
+.studio .method-card ol{padding-left:1.4em;margin:0}
+.studio .method-card li+li{margin-top:12px}
+@media(max-width:550px){.studio .preview-bar-row{grid-template-columns:minmax(72px,100px) minmax(0,1fr);gap:7px}.studio .preview-bar-number{grid-column:2;text-align:right}.studio .preview-filter{min-width:120px}.studio .preview-kpis{grid-template-columns:1fr 1fr;gap:9px}.studio .preview-kpi{padding:12px}.studio .preview-kpi strong{font-size:1.24rem}.studio .method-card{padding:15px}.studio .case-figure{border-radius:8px}}
+@media(max-width:350px){.studio .preview-kpis{grid-template-columns:1fr}}

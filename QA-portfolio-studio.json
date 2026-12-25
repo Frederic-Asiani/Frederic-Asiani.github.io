@@ -1,327 +1,549 @@
-[
-  {
-    "viewport": 1440,
-    "catalog_search_filters": "pass",
-    "official_wdi_controls_export": "pass",
-    "cash_and_budget_lab": "pass",
-    "theme": "pass",
-    "research_search": "pass",
-    "horizontal_overflow": false,
-    "errors": []
-  },
-  {
-    "viewport": 1024,
-    "catalog_search_filters": "pass",
-    "official_wdi_controls_export": "pass",
-    "cash_and_budget_lab": "pass",
-    "theme": "pass",
-    "research_search": "pass",
-    "horizontal_overflow": false,
-    "errors": []
-  },
-  {
-    "viewport": 390,
-    "catalog_search_filters": "pass",
-    "official_wdi_controls_export": "pass",
-    "cash_and_budget_lab": "pass",
-    "theme": "pass",
-    "research_search": "pass",
-    "horizontal_overflow": false,
-    "errors": []
-  },
-  {
-    "viewport": 320,
-    "catalog_search_filters": "pass",
-    "official_wdi_controls_export": "pass",
-    "cash_and_budget_lab": "pass",
-    "theme": "pass",
-    "research_search": "pass",
-    "horizontal_overflow": false,
-    "errors": []
-  },
-  {
-    "english_full_portfolio": "pass"
-  },
-  {
-    "observatory_standalone_fr_en": "pass"
-  },
-  {
-    "sql_lab": "01-surveillance-transactions",
-    "six_presets": "pass"
-  },
-  {
-    "sql_lab": "02-risque-credit",
-    "six_presets": "pass"
-  },
-  {
-    "sql_lab": "03-agences-clientele",
-    "six_presets": "pass"
-  },
-  {
-    "sql_lab": "04-stocks-commerce",
-    "six_presets": "pass"
-  },
-  {
-    "sql_lab": "07-budget-public",
-    "six_presets": "pass"
-  },
-  {
-    "profile_pdf_fr_en": "pass"
-  },
-  {
-    "cleanup": {
-      "active_stylesheets": 2,
-      "source_deployment_without_zip": true,
-      "archive_branch": "archive/portfolio-v13-before-cleanup"
+{
+  "version": "V16",
+  "project_count": 13,
+  "new_bilingual_project_pages": 6,
+  "regression_previous": [
+    {
+      "viewport": 1440,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": 1024,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": 390,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": 320,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "english_full_portfolio": "pass"
+    },
+    {
+      "observatory_standalone_fr_en": "pass"
+    },
+    {
+      "sql_lab": "01-surveillance-transactions",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "02-risque-credit",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "03-agences-clientele",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "04-stocks-commerce",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "07-budget-public",
+      "six_presets": "pass"
+    },
+    {
+      "profile_pdf_fr_en": "pass"
+    },
+    {
+      "cleanup": {
+        "active_stylesheets": 2,
+        "source_deployment_without_zip": true,
+        "archive_branch": "archive/portfolio-v13-before-cleanup"
+      }
+    },
+    {
+      "harmonization": {
+        "checks_passed": 33,
+        "public_views": 11,
+        "widths": [
+          1440,
+          390,
+          320
+        ],
+        "shared_header_footer": "pass",
+        "theme_menu_navigation": "pass",
+        "sql_presets_and_excel_filters": "pass",
+        "wdi_language_links": "pass",
+        "external_powerbi_embed_url": "preserved; local UI test does not establish Microsoft report availability",
+        "results": [
+          {
+            "page": "/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/en/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/01-surveillance-transactions/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/02-risque-credit/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/03-agences-clientele/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/04-stocks-commerce/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/05-analyse-bancaire-excel/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/06-powerbi/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/07-budget-public/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/08-observatoire-rdc/",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/08-observatoire-rdc/en.html",
+            "width": 1440,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/en/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/01-surveillance-transactions/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/02-risque-credit/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/03-agences-clientele/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/04-stocks-commerce/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/05-analyse-bancaire-excel/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/06-powerbi/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/07-budget-public/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/08-observatoire-rdc/",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/08-observatoire-rdc/en.html",
+            "width": 390,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/en/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/01-surveillance-transactions/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/02-risque-credit/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/03-agences-clientele/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/04-stocks-commerce/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/05-analyse-bancaire-excel/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/06-powerbi/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/07-budget-public/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/08-observatoire-rdc/",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          },
+          {
+            "page": "/projets/08-observatoire-rdc/en.html",
+            "width": 320,
+            "shell": "pass",
+            "theme": "pass",
+            "responsive": "pass"
+          }
+        ]
+      }
     }
-  },
-  {
-    "harmonization": {
-      "checks_passed": 33,
-      "public_views": 11,
-      "widths": [
-        1440,
-        390,
-        320
-      ],
-      "shared_header_footer": "pass",
-      "theme_menu_navigation": "pass",
-      "sql_presets_and_excel_filters": "pass",
-      "wdi_language_links": "pass",
-      "external_powerbi_embed_url": "preserved; local UI test does not establish Microsoft report availability",
-      "results": [
-        {
-          "page": "/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/en/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/01-surveillance-transactions/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/02-risque-credit/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/03-agences-clientele/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/04-stocks-commerce/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/05-analyse-bancaire-excel/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/06-powerbi/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/07-budget-public/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/08-observatoire-rdc/",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/08-observatoire-rdc/en.html",
-          "width": 1440,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/en/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/01-surveillance-transactions/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/02-risque-credit/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/03-agences-clientele/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/04-stocks-commerce/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/05-analyse-bancaire-excel/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/06-powerbi/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/07-budget-public/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/08-observatoire-rdc/",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/08-observatoire-rdc/en.html",
-          "width": 390,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/en/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/01-surveillance-transactions/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/02-risque-credit/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/03-agences-clientele/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/04-stocks-commerce/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/05-analyse-bancaire-excel/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/06-powerbi/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/07-budget-public/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/08-observatoire-rdc/",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        },
-        {
-          "page": "/projets/08-observatoire-rdc/en.html",
-          "width": 320,
-          "shell": "pass",
-          "theme": "pass",
-          "responsive": "pass"
-        }
-      ]
+  ],
+  "studio_tests": [
+    {
+      "viewport": 1440,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": 1024,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": 390,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": 320,
+      "catalog_search_filters": "pass",
+      "official_wdi_controls_export": "pass",
+      "cash_and_budget_lab": "pass",
+      "theme": "pass",
+      "research_search": "pass",
+      "horizontal_overflow": false,
+      "errors": []
+    },
+    {
+      "english_full_portfolio": "pass"
+    },
+    {
+      "observatory_standalone_fr_en": "pass"
+    },
+    {
+      "sql_lab": "01-surveillance-transactions",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "02-risque-credit",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "03-agences-clientele",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "04-stocks-commerce",
+      "six_presets": "pass"
+    },
+    {
+      "sql_lab": "07-budget-public",
+      "six_presets": "pass"
+    },
+    {
+      "profile_pdf_fr_en": "pass"
     }
-  }
-]
+  ],
+  "new_project_tests": [
+    {
+      "width": 1440,
+      "language": "fr",
+      "case": "09-python-macro-finance",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "case": "10-excel-recouvrement",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "case": "11-excel-programmes-publics",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "case": "09-python-macro-finance",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "case": "10-excel-recouvrement",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "case": "11-excel-programmes-publics",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "case": "09-python-macro-finance",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "case": "10-excel-recouvrement",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "case": "11-excel-programmes-publics",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "case": "09-python-macro-finance",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "case": "10-excel-recouvrement",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "case": "11-excel-programmes-publics",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 320,
+      "language": "fr",
+      "case": "09-python-macro-finance",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 320,
+      "language": "fr",
+      "case": "10-excel-recouvrement",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 320,
+      "language": "fr",
+      "case": "11-excel-programmes-publics",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 320,
+      "language": "en",
+      "case": "09-python-macro-finance",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 320,
+      "language": "en",
+      "case": "10-excel-recouvrement",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    },
+    {
+      "width": 320,
+      "language": "en",
+      "case": "11-excel-programmes-publics",
+      "filters": "pass",
+      "responsive": "pass",
+      "language_link": "pass"
+    }
+  ]
+}
