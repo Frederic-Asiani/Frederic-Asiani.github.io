@@ -446,3 +446,21 @@ body.studio{
 .studio .feature-console,.studio .proof-line,.studio .proj-card,
 .studio .data-observatory,.studio .analytic-explorer{box-shadow:none!important}
 .studio #mini-lab,.studio .lab-kpi{border-radius:2px}
+
+/* V19: recruiter-first summary, preserving the academic identity. */
+.studio .career-intent{font-size:.81rem;line-height:1.5;color:var(--studio-muted);margin:13px 0 0;max-width:65ch}
+.studio .intro-tools{margin-top:12px}
+.studio .recruiter-brief{margin-top:30px;padding:14px 0 0;border-top:2px solid var(--studio-accent)}
+.studio .recruiter-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.studio .recruiter-head h2{font-size:1.5rem;margin:0}
+.studio .recruiter-head a{font-size:.81rem;font-weight:650;text-underline-offset:3px;text-decoration:underline}
+.studio .recruiter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.studio .recruiter-grid article{padding:10px 19px 10px 0;border-right:1px solid var(--studio-line);min-width:0}
+.studio .recruiter-grid article:not(:first-child){padding-left:19px}
+.studio .recruiter-grid article:last-child{padding-right:0;border-right:0}
+.studio .recruiter-label{font:650 .68rem/1.45 'DM Sans',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--studio-accent)}
+.studio .recruiter-grid h3{font:650 .99rem/1.4 'DM Sans',system-ui,sans-serif;margin:5px 0}
+.studio .recruiter-grid p{font-size:.84rem;line-height:1.53;color:var(--studio-muted);margin:0}
+.studio .recruiter-grid p a{color:var(--studio-accent);text-decoration:underline;text-underline-offset:2px}
+.studio .recruiter-brief+.proof-line{margin-top:20px}
+@media(max-width:720px){.studio .recruiter-head{flex-wrap:wrap;margin-bottom:7px}.studio .recruiter-head h2{font-size:1.42rem}.studio .recruiter-grid{grid-template-columns:1fr}.studio .recruiter-grid article,.studio .recruiter-grid article:not(:first-child){padding:12px 0;border-right:0;border-bottom:1px solid var(--studio-line)}.studio .recruiter-grid article:last-child{border-bottom:0}.studio .intro-actions{flex-wrap:wrap}.studio .intro-actions a{max-width:100%}}
