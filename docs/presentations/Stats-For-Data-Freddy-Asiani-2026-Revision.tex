@@ -1,0 +1,743 @@
+\documentclass[11pt]{beamer}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[provide=*,french]{babel}
+\usepackage[numbers]{natbib}
+\usepackage{ragged2e,graphicx,booktabs,tabularx,mathtools,listings}
+\hypersetup{
+    colorlinks=true,
+    citecolor=red,
+    linkcolor=red,
+    urlcolor=blue}
+\DeclareMathOperator*{\Argmax}{Arg\,max}
+\DeclareMathOperator*{\Argmin}{Arg\,min}
+% \DeclareMathOperator*{\Argmin}{Arg\,min} thin space, limits underneath in displays
+% \DeclareMathOperator*{\Argmin}{Argmin} no space, limits underneath in displays
+% \DeclareMathOperator{\Argmin}{Arg\,min} thin space, limits on side in displays
+% \DeclareMathOperator{\Argmin}{Argmin} no space, limits on side in displays
+\definecolor{gray}{gray}{0.9}
+\setbeamercovered{dynamic}
+\usecolortheme[named=cyan]{structure}
+\setbeamertemplate{caption}[numbered]
+%\usetheme{Berkeley}
+\usetheme{Warsaw}
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+% Warsaw, avec en-tête de section sur une ligne pour faciliter la lecture.
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{section in head/foot}{fg=white,bg=black}
+\setbeamercolor{title in head/foot}{fg=black,bg=cyan}
+\hypersetup{hidelinks}
+\setbeamertemplate{headline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1ex,leftskip=1em]{section in head/foot}%
+     \usebeamerfont{section in head/foot}\insertsectionhead
+  \end{beamercolorbox}%
+}
+
+%\setbeamercovered{transparent=30}
+%\usecolortheme{nom du theme de couleur}
+%\usefonttheme{nom du theme de police}
+%\useinnertheme{orchid}
+%\useoutertheme{split}
+
+% Title
+\title[Statistiques et Data Analysis]{Les Statistiques comme Outil Stratégique pour le Data Analyst :\\ Approches Théoriques et Applications en Entreprise}
+\author[\textbf{ASIANI M. Freddy}]{\textbf{ASIANI MUBIALA Freddy}}
+\institute[DATA ANALYST]{\textit{DATA ANALYST} \\ \url{https://frederic-asiani.github.io}}
+\date{Édition originale : 11 janvier 2026\\ Édition révisée : 25 décembre 2026\\ {\scriptsize Assistance technique à la révision ; original conservé.}}
+
+\errorcontextlines=100
+\begin{document}
+    
+    % Page de titre
+    \begin{frame}[plain]
+        \titlepage
+
+    \end{frame}
+    
+    \begin{frame}{Table des matières}
+        \tableofcontents
+    \end{frame}
+    
+    \section{Bibliographie}
+    
+    \begin{frame}{Références bibliographiques}
+        
+        \begin{thebibliography}{99}
+            \bibitem{freedman2009} Freedman, D., Pisani, R., \& Purves, R. (2009). \textit{Statistics}. 4th Edition. W. W. Norton \& Company.  
+            
+            \bibitem{montgomery2017} Montgomery, D. C., \& Runger, G. C. (2017). \textit{Applied Statistics and Probability for Engineers}. 7th Edition. Wiley.  
+            
+            \bibitem{moore2013} Moore, D. S., McCabe, G. P., \& Craig, B. A. (2013). \textit{Introduction to the Practice of Statistics}. 8th Edition. W. H. Freeman.  
+            
+            \bibitem{johnson2014} Johnson, R. A., \& Bhattacharyya, G. K. (2014). \textit{Statistics: Principles and Methods}. 7th Edition. Wiley.  
+        \end{thebibliography}
+        
+    \end{frame}
+    
+    
+    
+    % Résumé
+    \begin{frame}{Résumé}
+        Les statistiques constituent le socle scientifique du métier de Data Analyst.
+        \begin{itemize}
+            \item Transformer des données brutes en insights exploitables.
+            \item Soutenir la prise de décision stratégique.
+            \item Applications : marketing, RH, finance, supply chain, santé au travail.
+        \end{itemize}
+    \end{frame}
+    
+    % Introduction
+\begin{frame}{Introduction}
+    \small
+    \justifying
+    Dans un monde de plus en plus guidé par la donnée, les entreprises doivent faire face à un volume massif d’informations générées chaque seconde : données clients, transactions financières, capteurs IoT, interactions sur les réseaux sociaux, etc. 
+    La donnée est devenue la \textbf{ressource stratégique du XXI\textsuperscript{e} siècle}, comparable au rôle du pétrole dans l’ère industrielle. 
+    Cependant, sans une \textbf{analyse statistique rigoureuse}, ces données restent brutes, incohérentes et sans valeur décisionnelle. 
+    C’est dans ce contexte qu’intervient le \textbf{Data Analyst}, véritable architecte de la donnée, dont la mission est de transformer l’information en indicateurs pertinents, en modèles de prévision, et en recommandations concrètes orientées performance.
+\end{frame}
+\begin{frame}{Introduction (suite)}
+    \small
+    \justifying
+    Les statistiques ne sont pas uniquement des outils mathématiques abstraits : elles représentent le langage de la donnée, permettant de comprendre les comportements, d’anticiper les tendances et d’optimiser les décisions stratégiques.  
+    \textbf{Objectifs de cet article :}
+    \begin{itemize}
+        \item Présenter les principales statistiques utilisées par les Data Analysts, en rappelant leurs fondements théoriques et leurs formules.
+        \item Illustrer par des cas concrets d’entreprise comment ces outils permettent de résoudre des problèmes réels : satisfaction client, rotation du personnel, optimisation des ventes, gestion du risque de crédit, anticipation de la demande.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Introduction (conclusion)}
+    \small
+    \justifying
+    Au-delà de la théorie, ce support mobilise des exemples pédagogiques contextualisés en République Démocratique du Congo. Les cas illustrent des méthodes ; sans données brutes, ils ne constituent pas une évaluation de résultats clients.  
+    Ainsi, ce travail se veut à la fois \textbf{scientifique et pragmatique} : il combine la rigueur académique des statistiques avec une application concrète et productive dans la gestion moderne des entreprises.
+\end{frame}
+
+    % Statistiques descriptives
+\section{Statistiques Descriptives}
+
+\begin{frame}{Statistiques descriptives}
+    \small
+    \justifying
+    Les statistiques descriptives constituent la première étape de toute analyse de données. 
+    Elles permettent de \textbf{résumer, organiser et interpréter} un ensemble d’observations de manière simple et informative.  
+    
+    Elles incluent principalement :
+    \begin{itemize}
+        \item Les mesures de \textbf{tendance centrale} : moyenne, médiane, mode.
+        \item Les mesures de \textbf{dispersion} : variance, écart-type, étendue, coefficient de variation.
+        \item Les mesures de \textbf{forme} : asymétrie (skewness) et aplatissement (kurtosis).
+    \end{itemize}
+    
+    En entreprise, ces mesures aident à comprendre la structure des données, détecter des anomalies et poser les bases d’analyses plus complexes (prédictives, inférentielles).
+\end{frame}
+
+\begin{frame}{Mesures de tendance centrale}
+    \small
+    \justifying
+    \textbf{1. Moyenne arithmétique :}
+    \[
+    \bar{X} = \frac{1}{n} \sum_{i=1}^{n} x_i
+    \]
+    Indique la valeur moyenne d’un ensemble de données.
+    
+    \textbf{2. Médiane :} valeur qui sépare un jeu de données en deux parties égales.
+    
+    \textbf{3. Mode :} valeur la plus fréquente.
+    
+    \medskip
+    \textbf{Exemple (Entreprise)} :  
+    Sur 10 000 transactions bancaires, la dépense moyenne est de 45 \$, la médiane 30 \$, et le mode 20 \$. Cela signifie qu’une majorité de clients dépensent peu (effet de longue traîne).
+\end{frame}
+
+\begin{frame}{Mesures de dispersion}
+    \small
+    \justifying
+    \textbf{1. Variance :}
+    \[
+    \sigma^2 = \frac{1}{n} \sum_{i=1}^{n} (x_i - \bar{X})^2
+    \]
+    
+    \textbf{2. Écart-type :}
+    \[
+    \sigma = \sqrt{\sigma^2}
+    \]
+    
+    \textbf{3. Coefficient de variation :}
+    \[
+    CV = \frac{\sigma}{\bar{X}} \times 100
+    \]
+    
+    \medskip
+    \textbf{Exemple (Entreprise)} :  
+    Deux campagnes marketing génèrent des ventes moyennes identiques (50 ventes).  
+    - Campagne A : $\sigma = 5$, $CV = 10\%$ → Résultats stables.  
+    - Campagne B : $\sigma = 25$, $CV = 50\%$ → Résultats très dispersés et risqués.
+\end{frame}
+
+\begin{frame}{Mesures de forme}
+    \small
+    \justifying
+    \textbf{1. Asymétrie (Skewness)} :
+    \[
+    S = \frac{\sum (x_i - \bar{X})^3}{n \cdot \sigma^3}
+    \]
+    Indique si la distribution est symétrique ou non.
+    
+    \textbf{2. Aplatissement (Kurtosis)} :
+    \[
+    K = \frac{\sum (x_i - \bar{X})^4}{n \cdot \sigma^4} - 3
+    \]
+    Mesure si la distribution est concentrée autour de la moyenne (leptokurtique) ou aplatie (platykurtique).
+    
+    \medskip
+    \textbf{Exemple (Entreprise)} :  
+    Dans un exemple de retards de livraison, quelques délais élevés peuvent tirer la moyenne vers le haut et créer une asymétrie positive.
+\end{frame}
+
+    
+    % Probabilités et distributions
+\section{Probabilités et Distributions}
+
+\begin{frame}{Introduction aux probabilités}
+    \small
+    \justifying
+    La théorie des probabilités permet de modéliser l'incertitude.  
+    Pour un Data Analyst, elle est essentielle dans la \textbf{prévision}, la \textbf{gestion du risque} et la \textbf{décision sous incertitude}.  
+    
+    \textbf{Probabilité d’un événement $A$ :}
+    \[
+    P(A) = \frac{\text{Nombre de cas favorables}}{\text{Nombre total de cas possibles}}
+    \]
+    
+    \textbf{Propriétés :}
+    \begin{itemize}
+        \item $0 \leq P(A) \leq 1$
+        \item $P(\Omega) = 1$ (univers des possibles)
+        \item $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+    \end{itemize}
+    
+    \textbf{Exemple (Entreprise)} : La probabilité qu’un client achète un produit lors d’une visite sur site est de 0,2. Sur 100 visites, on attend $\approx 20$ achats.
+\end{frame}
+
+\begin{frame}{Probabilité conditionnelle et indépendance}
+    \small
+    \justifying
+    \textbf{Probabilité conditionnelle :}
+    \[
+    P(A|B) = \frac{P(A \cap B)}{P(B)} \quad \text{(si $P(B)>0$)}
+    \]
+    
+    \textbf{Indépendance :} $A$ et $B$ sont indépendants si  
+    \[
+    P(A \cap B) = P(A) \cdot P(B)
+    \]
+    
+    \medskip
+    \textbf{Exemple (Entreprise)} :  
+    - $P(A)$ = probabilité qu’un client achète en ligne = 0,3.  
+    - $P(B)$ = probabilité qu’il soit déjà client fidélisé = 0,4.  
+    - $P(A|B)=0,6$.  
+    
+    Le taux des clients fidélisés (60\%) vaut deux fois le taux global (30\%). Ce n’est pas une comparaison directe avec les seuls non-fidélisés.
+\end{frame}
+
+\begin{frame}{Théorème de Bayes}
+    \small
+    \justifying
+    Le théorème de Bayes est fondamental en Data Science, notamment pour la détection de fraude et la classification.
+    
+    \[
+    P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}
+    \]
+    
+    \textbf{Exemple (fraude bancaire)} :
+
+
+    $P(\text{Fraude})=0{,}01$;
+    $P(\text{Alerte}|\text{Fraude})=0{,}95$;
+    $P(\text{Alerte}|\text{Pas fraude})=0{,}05$.
+    
+    Alors :
+    \[
+    P(\text{Fraude}|\text{Alerte}) = \frac{0,95 \times 0,01}{0,95 \times 0,01 + 0,05 \times 0,99} \approx 0,16
+    \]
+    
+    Même avec un algorithme performant, une alerte ne correspond qu’à 16,1\% de probabilité de fraude selon ces hypothèses.
+\end{frame}
+
+\begin{frame}{Distributions discrètes}
+    \small
+    \justifying
+    \textbf{1. Loi binomiale} : nombre de succès dans $n$ essais indépendants.  
+    \[
+    P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}
+    \]
+    
+    \textbf{2. Loi de Poisson} : nombre d’événements rares dans un intervalle de temps.  
+    \[
+    P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}
+    \]
+    
+    \medskip
+    \textbf{Exemples (Entreprise)} :
+    \begin{itemize}
+        \item Loi binomiale : probabilité que 7 clients achètent sur 10, si $p=0,6$.
+        \item Loi de Poisson : nombre d’appels au service client par heure ($\lambda=5$).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Distributions continues}
+    \small
+    \justifying
+    \textbf{1. Loi normale (Gaussienne)} :  
+    \[
+    f(x) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+    \]
+    
+    \textbf{2. Loi exponentielle :} temps entre deux événements.  
+    \[
+    f(x) = \lambda e^{-\lambda x}, \quad x \geq 0
+    \]
+    
+    \medskip
+    \textbf{Exemples (Entreprise)} :
+    \begin{itemize}
+        \item Loi normale : distribution des salaires ou des notes de satisfaction.  
+        \item Loi exponentielle : temps moyen entre deux pannes machine.  
+    \end{itemize}
+    
+    La normalité est cruciale pour les tests statistiques et la régression.
+\end{frame}
+
+    
+    % Régression
+\section{Régression et Corrélation}
+
+\begin{frame}{Corrélation}
+    \small
+    \justifying
+    La \textbf{corrélation} mesure l’intensité et la direction de la relation entre deux variables quantitatives.
+    
+    \textbf{Coefficient de corrélation de Pearson :}
+    \[
+    r = \frac{\sum (x_i - \bar{X})(y_i - \bar{Y})}{\sqrt{\sum (x_i - \bar{X})^2 \cdot \sum (y_i - \bar{Y})^2}}
+    \]
+    
+    \textbf{Interprétation :}
+    \begin{itemize}
+        \item $r = +1$ : corrélation parfaite positive.
+        \item $r = -1$ : corrélation parfaite négative.
+        \item $r \approx 0$ : pas de relation linéaire.
+    \end{itemize}
+    
+    \textbf{Exemple (Entreprise)} :  
+    Corrélation entre le \textit{budget marketing} et les \textit{ventes} : $r = 0,82$ → Forte relation positive.
+\end{frame}
+
+\begin{frame}{Régression linéaire simple}
+    \small
+    \justifying
+    La régression permet de \textbf{prédire une variable dépendante} $Y$ à partir d’une variable explicative $X$.
+    
+    \[
+    Y = \beta_0 + \beta_1 X + \epsilon
+    \]
+    
+    Où :
+    \begin{itemize}
+        \item $\beta_0$ : constante (interception).
+        \item $\beta_1$ : pente (impact de $X$ sur $Y$).
+        \item $\epsilon$ : erreur aléatoire.
+    \end{itemize}
+    
+    \textbf{Estimateurs des coefficients :}
+    \[
+    \hat{\beta}_1 = \frac{\sum (x_i - \bar{X})(y_i - \bar{Y})}{\sum (x_i - \bar{X})^2}, \quad 
+    \hat{\beta}_0 = \bar{Y} - \hat{\beta}_1 \bar{X}
+    \]
+    
+    \textbf{Exemple (Entreprise)} :  
+    Prédire les \textit{ventes} en fonction du \textit{budget publicitaire}.
+\end{frame}
+
+\begin{frame}{Régression multiple}
+    \small
+    \justifying
+    Dans de nombreux cas, plusieurs facteurs influencent $Y$.  
+    La régression multiple permet de modéliser cette relation :
+    
+    \[
+    Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_p X_p + \epsilon
+    \]
+    
+    \textbf{Exemple (Entreprise)} :  
+    Estimation des \textit{ventes} ($Y$) en fonction :  
+    - du \textit{budget publicitaire} ($X_1$),  
+    - du \textit{prix du produit} ($X_2$),  
+    - du \textit{niveau de satisfaction client} ($X_3$).  
+    
+    Permet d’identifier les facteurs les plus influents sur la performance.
+\end{frame}
+
+\begin{frame}{Régression logistique}
+    \small
+    \justifying
+    La régression logistique est utilisée pour prédire une variable binaire ($Y \in \{0,1\}$).
+    
+    \[
+    P(Y=1|X) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X)}}
+    \]
+    
+    \textbf{Interprétation :} on prédit une \textbf{probabilité} d’occurrence d’un événement.  
+    
+    \textbf{Exemple (Entreprise)} :  
+    Prédire la probabilité qu’un client \textit{renouvelle son abonnement}.  
+    Si $\hat{P}(Y=1|X=200) = 0,87$, alors ce client a 87\% de chances de rester fidèle.
+\end{frame}
+
+\begin{frame}{Qualité d’ajustement et interprétation}
+    \small
+    \justifying
+    \textbf{1. Coefficient de détermination $R^2$ :}
+    \[
+    R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}
+    \]
+    Mesure la proportion de la variance expliquée par le modèle.
+    
+    \textbf{2. Test de significativité (p-value)} : évalue la compatibilité des données avec une hypothèse nulle ; ne mesure pas l’importance pratique.
+    
+    \textbf{3. Analyse des résidus} : vérifie les hypothèses (normalité, homoscédasticité, indépendance).
+    
+    \medskip
+    \textbf{Exemple (Entreprise)} :  
+    Un modèle de régression marketing obtient $R^2 = 0,78$.  
+    78\% de la variabilité observée est expliquée dans cet échantillon. Pour la prédiction, tester hors échantillon et examiner les résidus.
+\end{frame}
+
+    % Cas pratiques
+\section{Cas Pratiques en Entreprise}
+
+\begin{frame}{Cas 1 – Marketing : Churn client}
+\small
+\textbf{Contexte :} Exemple pédagogique de probabilité de résiliation.
+\textbf{Méthode :} Régression logistique, avec $Y=1$ pour la résiliation.
+\[
+P(Y=1\mid X)=\frac{1}{1+e^{-(\beta_0+\beta_1 X)}}
+\]
+\textbf{Données :} $X$ = connexions mensuelles, $\beta_0=-2$,
+$\beta_1=0{,}03$.
+\[
+-2+0{,}03\times50=-0{,}5,\qquad
+P(Y=1\mid X=50)=\frac{1}{1+e^{0{,}5}}
+\]
+\[
+\boxed{P\approx0{,}3775=37{,}75\%}
+\]
+\textbf{Interprétation :} Probabilité du modèle illustratif, non validé.
+Une décision de fidélisation nécessite des données représentatives et une
+validation du modèle.
+\end{frame}
+
+\begin{frame}{Cas 2 – RH : Turnover par service}
+    \small
+    \textbf{Contexte :} L’entreprise souhaite comprendre le turnover dans ses différents services.  
+    \textbf{Question :} Quels services présentent un turnover élevé et nécessitent une action ?
+    
+    \textbf{Données :}  
+    - Départs par service : Ventes=15, IT=8, Production=12, RH=5  
+    - Nombre d’employés par service : Ventes=50, IT=20, Production=40, RH=10  
+    
+    \textbf{Méthode :} Taux de turnover :  
+    \[
+    Turnover (\%) = \frac{\text{Départs}}{\text{Effectif total}} \times 100
+    \]
+    
+    \textbf{Résolution :}  
+    - Ventes : 15/50*100 = 30\%  
+    - IT : 8/20*100 = 40\%  
+    - Production : 12/40*100 = 30\%  
+    - RH : 5/10*100 = 50\%  
+    
+    \textbf{Action :} Revue des politiques RH dans le service RH et IT.
+\end{frame}
+
+\begin{frame}{Cas 3 – Finance : Scoring crédit}
+\small
+\textbf{Contexte :} Exemple pédagogique de probabilité de remboursement.
+On définit $Y=1$ si le crédit est remboursé.
+\[
+P(Y=1\mid X)=\frac{1}{1+e^{-(\beta_0+\beta_1 X)}}
+\]
+\textbf{Données :} $\beta_0=-5$, $\beta_1=0{,}05$, score $X=150$.
+\[
+-5+0{,}05\times150=2{,}5,\qquad
+P(Y=1\mid X=150)=\frac{1}{1+e^{-2{,}5}}
+\]
+\[
+\boxed{P\approx0{,}9241=92{,}41\%}
+\]
+\textbf{Interprétation :} Probabilité illustrative de remboursement,
+non une décision de prêt. Tester la calibration, la discrimination,
+les données et les règles d'octroi.
+\end{frame}
+
+\begin{frame}{Cas 4 – Supply Chain : Prévision des ventes}
+\small
+\textbf{Contexte :} Évaluer une prévision de ventes pour cinq observations.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Réel & 950 & 980 & 1020 & 1000 & 1050\\
+Prévu & 970 & 990 & 1010 & 1020 & 1040\\
+Erreur absolue & 20 & 10 & 10 & 20 & 10\\\bottomrule
+\end{tabular}
+\end{center}
+\[
+MAE=\frac{1}{n}\sum_{i=1}^n|y_i-\hat y_i|
+=\frac{20+10+10+20+10}{5}=14
+\]
+\textbf{Interprétation :} Erreur moyenne de 14 unités sur cet exemple.
+Comparer à un modèle de référence et aux coûts de stock, sur des données
+hors échantillon, avant une décision de commande.
+\end{frame}
+
+\begin{frame}{Cas 5 – Santé au travail : Analyse des accidents}
+\small
+\textbf{Contexte illustratif :} Comparer les accidents selon le quart horaire.
+\[
+\text{Accidents moyens}=
+\frac{\text{Nombre d'accidents}}{\text{Nombre de quarts}}
+\]
+\textbf{Exemple :} Quart 2 : 4 accidents en moyenne ; quart 3 : 1.
+Comparer aussi l'exposition, les heures travaillées, les activités et la
+gravité. Un taux par heures travaillées est plus pertinent pour le risque.
+\medskip
+
+\textbf{Action à évaluer :} Formation ciblée et prévention.
+Mesurer l'évolution avec des périodes comparables ; aucune réduction
+n'est démontrée par ces seuls chiffres.
+\end{frame}
+    
+    % Expérience terrain
+\section{Applications illustratives en RDC}
+
+\begin{frame}{Contexte général}
+    \small
+    \justifying
+    En République Démocratique du Congo (RDC), les entreprises et institutions publiques sont confrontées à des défis spécifiques :  
+    \begin{itemize}
+        \item Données dispersées et souvent incomplètes.  
+        \item Faible adoption des outils analytiques modernes.  
+        \item Besoin urgent de décisions basées sur des preuves pour améliorer la performance et réduire les risques.  
+    \end{itemize}
+    
+    L’expérience terrain montre que l’utilisation rigoureuse des statistiques permet de transformer ces contraintes en opportunités, notamment dans les secteurs : finance, RH, marketing, et santé au travail.
+\end{frame}
+
+\begin{frame}{Cas pratique 1 – Analyse du marché local}
+\small
+\textbf{Contexte illustratif :} Une entreprise souhaite comprendre les achats
+par quartier de Kinshasa.
+\textbf{Méthode :} Ventes moyennes par produit et zone ; table de contingence
+pour les variables catégorielles.
+\begin{itemize}
+\item Produit A : 120 unités/semaine à Gombe.
+\item Produit B : 80 unités/semaine à Ngaliema.
+\item Pour quantifier une association entre type de produit et zone,
+utiliser notamment le $V$ de Cramér à partir des effectifs.
+\end{itemize}
+\textbf{Limite :} Les chiffres seuls ne démontrent pas une association
+ni un effet causal. Évaluer les décisions de stock sur des données complètes.
+\end{frame}
+
+\begin{frame}{Cas pratique 2 – Gestion RH et turnover}
+\small
+\textbf{Contexte illustratif :} Repérer les services à turnover élevé.
+\textbf{Méthode :} Taux de départs et test du chi-deux d'indépendance.
+\begin{itemize}
+\item IT : 45\% ; RH : 20\% (exemple).
+\item $\chi^2=8{,}5$ : la p-value dépend des degrés de liberté.
+\item Pour conclure, disposer du tableau départ/non-départ par service
+et vérifier les effectifs attendus.
+\end{itemize}
+\textbf{Action :} Examiner les conditions de travail et tester une politique
+de rétention. Aucune réduction observée n'est validée dans ce support.
+\end{frame}
+
+\begin{frame}{Cas pratique 3 – Analyse du risque de crédit}
+\small
+\textbf{Contexte illustratif :} Comparer des probabilités issues d'un modèle
+de remboursement.
+\textbf{Exemples de scores simulés :}
+\begin{itemize}
+\item Client X : probabilité illustrée de remboursement 82\%.
+\item Client Y : probabilité illustrée de remboursement 35\%.
+\end{itemize}
+Sans coefficients, données d'apprentissage et validation, ces probabilités
+ne peuvent être reproduites ni utilisées pour une décision de crédit.
+\textbf{Action :} Évaluer discrimination, calibration, stabilité et
+conditions réglementaires avant toute mise en production.
+\end{frame}
+
+\begin{frame}{Cas pratique 4 – Santé au travail}
+\small
+\textbf{Contexte illustratif :} Une usine souhaite comparer les accidents
+par quart.
+\textbf{Méthode :} Moyennes et carte thermique, complétées par les heures
+travaillées et la gravité.
+\begin{itemize}
+\item Quart 2 : 4 accidents en moyenne ; quart 3 : 1.
+\item Examiner les différences d'exposition et les tâches effectuées.
+\end{itemize}
+\textbf{Action :} Cibler la prévention ; mesurer l'évolution sur une période
+comparable. L'absence de données longitudinales ne permet pas de confirmer
+un effet de la formation.
+\end{frame}
+
+\begin{frame}{Cas pratique 5 – Prévision de ventes locales}
+\small
+\textbf{Contexte illustratif :} Ajuster les commandes d'un supermarché.
+\textbf{Méthode :} Régression linéaire et analyse de tendance.
+\begin{itemize}
+\item Prévision : 1020 unités ; observation : 1005.
+\item Erreur absolue : $|1020-1005|=15$ unités.
+\item La MAE est une moyenne sur plusieurs observations ; ici, une seule
+observation est disponible.
+\end{itemize}
+\textbf{Action :} Évaluer les erreurs sur plusieurs périodes et comparer
+au coût des ruptures et des surstocks. Aucun impact client n'est établi.
+\end{frame}
+
+\begin{frame}{Synthèse des applications illustratives}
+    \small
+    \justifying
+    Ces exemples illustrent que :  
+    \begin{itemize}
+        \item Les statistiques permettent de prendre des décisions concrètes, même avec des données partielles.  
+        \item L’approche scientifique peut guider les décisions, sous réserve de validation.  
+        \item Les concepts de moyenne, variance, association, régression et chi-deux doivent être confrontés aux données.  
+    \end{itemize}
+    
+    L’application pratique dans le contexte local est un facteur clé de succès pour les Data Analysts.
+\end{frame}
+
+    
+    % Discussion
+\section{Discussion}
+
+\begin{frame}{Rôle stratégique des statistiques}
+    \small
+    \justifying
+    Les cas pratiques illustrent que les statistiques ne sont pas uniquement des outils mathématiques abstraits : elles constituent un \textbf{levier stratégique} pour la prise de décision.  
+    
+    \textbf{Points clés :}
+    \begin{itemize}
+        \item Les \textbf{statistiques descriptives} permettent de comprendre rapidement la structure des données et de détecter des anomalies ou tendances.
+        \item Les \textbf{probabilités et distributions} facilitent la gestion de l’incertitude et l’évaluation du risque.
+        \item La \textbf{régression} peut fournir des modèles prédictifs ; la corrélation décrit une association, essentiels pour anticiper les ventes, le turnover ou le risque de défaut.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Application concrète en entreprise}
+    \small
+    \justifying
+    Dans le contexte congolais, les méthodes statistiques peuvent aider à :  
+    \begin{itemize}
+        \item Optimiser la gestion des stocks et réduire les ruptures dans la distribution locale.  
+        \item Identifier les départements à fort turnover et mettre en place des actions ciblées.  
+        \item Évaluer et réduire le risque de crédit dans les institutions financières.  
+        \item Réduire les accidents et améliorer la sécurité dans les usines.  
+        \item Améliorer la satisfaction et la fidélisation des clients via l’analyse comportementale.  
+    \end{itemize}
+    
+    \textbf{Conclusion partielle :} La statistique transforme les données en informations actionnables.
+\end{frame}
+
+\begin{frame}{Limites et défis rencontrés}
+\small
+\begin{itemize}
+\item Qualité des données : valeurs manquantes, sources dispersées.
+\item Adoption limitée des outils analytiques dans certaines organisations.
+\item Contraintes d'infrastructure : accès aux logiciels et au calcul.
+\item Complexité : adapter les modèles aux données et à la maturité analytique.
+\end{itemize}
+Ces défis justifient une démarche progressive : nettoyage, contrôle,
+validation et documentation.
+\end{frame}
+
+\begin{frame}{Le rôle du Data Analyst en RDC}
+    \small
+    \justifying
+    Dans ces applications, le Data Analyst n’est pas seulement un technicien, mais un \textbf{acteur stratégique} capable de :  
+    \begin{itemize}
+        \item Traduire les données brutes en \textbf{insights exploitables} pour la direction.  
+        \item Concevoir des \textbf{indicateurs de performance} adaptés aux réalités locales.  
+        \item Proposer des solutions \textbf{basées sur des preuves} pour améliorer la rentabilité, la sécurité et la satisfaction client.  
+    \end{itemize}
+    
+    \textbf{Message clé :} La valeur du Data Analyst se mesure à sa capacité à transformer la donnée en décisions opérationnelles et stratégiques.
+\end{frame}
+
+\begin{frame}{Perspective scientifique et managériale}
+    \small
+    \justifying
+    La discussion met en lumière que :  
+    \begin{itemize}
+        \item La combinaison \textbf{théorie + pratique} est essentielle pour obtenir des résultats robustes.  
+        \item Les modèles mathématiques doivent être adaptés à la qualité et à la disponibilité des données.  
+        \item L’intégration des analyses dans la stratégie d’entreprise permet d’améliorer les performances globales et la compétitivité.
+    \end{itemize}
+    
+    La statistique appliquée et l’expérience terrain constituent un duo incontournable pour la performance des entreprises dans les environnements émergents.
+\end{frame}
+    
+    % Conclusion
+\section{Conclusion}
+
+\begin{frame}{Conclusion générale}
+    \small
+    \justifying
+    La statistique constitue le socle indispensable du métier de Data Analyst, permettant de transformer des données brutes en informations actionnables.  
+    
+    \textbf{Points clés de l’argumentation :}
+    \begin{itemize}
+        \item La maîtrise des \textbf{statistiques descriptives, probabilités et distributions} permet de comprendre la structure et la variabilité des données.  
+        \item Les techniques de \textbf{régression et corrélation} offrent des modèles prédictifs pour anticiper les ventes, la fidélisation des clients, le turnover ou le risque financier.  
+        \item Les \textbf{cas pratiques et l’expérience terrain en RDC} montrent que ces outils, lorsqu’ils sont adaptés au contexte local, permettent des gains opérationnels mesurables : réduction des risques, optimisation des stocks, amélioration de la sécurité et de la satisfaction client.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion scientifique et managériale}
+    \small
+    \justifying
+    L’application rigoureuse des statistiques en entreprise démontre que le Data Analyst joue un rôle central :  
+    \begin{itemize}
+        \item Il traduit les données en \textbf{insights stratégiques} pour la direction.  
+        \item Il évalue les risques à l’aide de modèles probabilistes et prédictifs validés.  
+        \item Il propose des solutions \textbf{basées sur des preuves}, renforçant la compétitivité des entreprises locales et internationales.
+    \end{itemize}
+    
+    \textbf{Argument final :} La combinaison \textbf{théorie statistique + pratique terrain} constitue une approche incontournable pour maximiser l’impact décisionnel dans les entreprises, même dans des environnements émergents comme la RDC.
+\end{frame}
+
+\begin{frame}{Perspective future}
+    \small
+    \justifying
+    Pour les Data Analysts, l’avenir repose sur :  
+    \begin{itemize}
+        \item L’intégration de \textbf{méthodes avancées} telles que l’apprentissage automatique et l’intelligence artificielle.  
+        \item La consolidation des \textbf{bases de données locales} et l’amélioration de la qualité des données.  
+        \item L’adaptation des modèles analytiques aux spécificités locales pour fournir des décisions robustes et pertinentes.  
+    \end{itemize}
+    
+    \textbf{Message clé :} La statistique et l’analyse de données ne sont pas seulement des outils techniques, elles sont un levier stratégique de développement économique et opérationnel, particulièrement pertinent dans le contexte de la RDC.
+\end{frame}
+
+
+    
+
+\end{document}
+
