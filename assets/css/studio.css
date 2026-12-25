@@ -464,3 +464,18 @@ body.studio{
 .studio .recruiter-grid p a{color:var(--studio-accent);text-decoration:underline;text-underline-offset:2px}
 .studio .recruiter-brief+.proof-line{margin-top:20px}
 @media(max-width:720px){.studio .recruiter-head{flex-wrap:wrap;margin-bottom:7px}.studio .recruiter-head h2{font-size:1.42rem}.studio .recruiter-grid{grid-template-columns:1fr}.studio .recruiter-grid article,.studio .recruiter-grid article:not(:first-child){padding:12px 0;border-right:0;border-bottom:1px solid var(--studio-line)}.studio .recruiter-grid article:last-child{border-bottom:0}.studio .intro-actions{flex-wrap:wrap}.studio .intro-actions a{max-width:100%}}
+
+/* V20: original teaching materials and their actual document covers. */
+.studio .resources-block{background:var(--studio-card);padding:44px 0}
+.studio .teaching-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.studio .teaching-resource{display:grid;grid-template-columns:minmax(135px,.8fr) minmax(0,1.2fr);gap:16px;align-items:start;border-top:2px solid var(--studio-accent);padding:14px 0;border-bottom:1px solid var(--studio-line)}
+.studio .teaching-cover{display:block;background:#fff;border:1px solid var(--studio-line)}
+.studio .teaching-cover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.studio .teaching-info{min-width:0}
+.studio .teaching-info h3{font:600 1.28rem/1.25 'Source Serif 4',Georgia,serif;margin:6px 0 10px;letter-spacing:0;color:var(--studio-text)}
+.studio .teaching-meta{color:var(--studio-accent);font:650 .71rem/1.4 'DM Sans',system-ui,sans-serif;margin:0}
+.studio .teaching-info>p:not(.teaching-meta){font-size:.84rem;color:var(--studio-muted);line-height:1.55;margin:0 0 10px}
+.studio .teaching-links{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:.78rem;font-weight:650}
+.studio .teaching-links a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:970px){.studio .teaching-grid{grid-template-columns:1fr}.studio .teaching-resource{grid-template-columns:minmax(135px,210px) minmax(0,1fr)}}
+@media(max-width:480px){.studio .resources-block{padding:35px 0}.studio .teaching-resource{grid-template-columns:1fr;gap:10px}.studio .teaching-cover{max-width:330px}.studio .teaching-info h3{font-size:1.22rem}}
