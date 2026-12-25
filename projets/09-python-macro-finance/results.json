@@ -1,0 +1,88 @@
+{
+  "source": "World Economic Outlook (October 2026)",
+  "source_url": "https://www.imf.org/external/datamapper/datasets/WEO",
+  "retrieved_utc": "2026-12-25T08:01:08+00:00",
+  "period": [
+    2015,
+    2024
+  ],
+  "audit": {
+    "rows": 40,
+    "indicator_cells": 120,
+    "missing_indicator_cells": 0,
+    "duplicate_keys": 0,
+    "annual_coverage": {
+      "COD": 10,
+      "KEN": 10,
+      "RWA": 10,
+      "ZMB": 10
+    }
+  },
+  "drc_2024": {
+    "gross_debt_pct_gdp": 17.3,
+    "net_lending_pct_gdp": -1.7,
+    "inflation_pct": 17.7
+  },
+  "drc_debt_2015_2024_change_pp": 7.1,
+  "drc_inflation_2023_2024_change_pp": -2.2,
+  "drc_peak_inflation": {
+    "year": 2017,
+    "value_pct": 35.7
+  },
+  "peer_median_2024": {
+    "gross_debt_pct_gdp": 67.3,
+    "net_lending_pct_gdp": -5.7,
+    "inflation_pct": 4.8
+  },
+  "peer_note": "Median of the three selected economies only; not regional aggregate or representative benchmark.",
+  "country_comparison_2024": [
+    {
+      "iso3": "COD",
+      "country": "RD Congo",
+      "gross_debt_pct_gdp": 17.3,
+      "net_lending_pct_gdp": -1.7,
+      "inflation_pct": 17.7,
+      "debt_change_2015_2024_pp": 7.1,
+      "inflation_change_2023_2024_pp": -2.2,
+      "fiscal_balance_change_2015_2024_pp": -0.5
+    },
+    {
+      "iso3": "KEN",
+      "country": "Kenya",
+      "gross_debt_pct_gdp": 67.3,
+      "net_lending_pct_gdp": -5.7,
+      "inflation_pct": 4.5,
+      "debt_change_2015_2024_pp": 21.5,
+      "inflation_change_2023_2024_pp": -3.2,
+      "fiscal_balance_change_2015_2024_pp": 1.0
+    },
+    {
+      "iso3": "RWA",
+      "country": "Rwanda",
+      "gross_debt_pct_gdp": 63.4,
+      "net_lending_pct_gdp": -6.2,
+      "inflation_pct": 4.8,
+      "debt_change_2015_2024_pp": 29.9,
+      "inflation_change_2023_2024_pp": -9.2,
+      "fiscal_balance_change_2015_2024_pp": -3.5
+    },
+    {
+      "iso3": "ZMB",
+      "country": "Zambia",
+      "gross_debt_pct_gdp": 125.5,
+      "net_lending_pct_gdp": -3.5,
+      "inflation_pct": 15.0,
+      "debt_change_2015_2024_pp": 63.6,
+      "inflation_change_2023_2024_pp": 4.1,
+      "fiscal_balance_change_2015_2024_pp": 5.4
+    }
+  ],
+  "limitations": [
+    "WEO historical observations can include staff estimates, and are rounded and revisable.",
+    "Four economies are intentionally selected for illustration, not statistical inference.",
+    "Gross debt/GDP is not debt service, interest burden, or debt sustainability; GDP revisions, exchange rates, restructurings and stock-flow adjustments can change the ratio.",
+    "Net lending/borrowing is a flow; it is not primary balance, and may use country-specific institutional coverage.",
+    "Inflation is annual change in average CPI; it is not end-of-period inflation, poverty or household welfare.",
+    "Descriptive only: no prediction, causation, rating, investment advice or IMF endorsement."
+  ]
+}
