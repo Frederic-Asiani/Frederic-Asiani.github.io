@@ -442,3 +442,7 @@ body.studio{
  .studio.study-page .project-intro{padding:30px 0 25px}
 }
 @media(max-width:370px){.studio .intro-name h1{font-size:2.08rem}.studio .intro-name img{width:54px;height:54px}.studio .intro-actions a{font-size:.76rem;min-height:40px}}
+/* Remove the previous console's remaining decorative shadow; retain focus outlines. */
+.studio .feature-console,.studio .proof-line,.studio .proj-card,
+.studio .data-observatory,.studio .analytic-explorer{box-shadow:none!important}
+.studio #mini-lab,.studio .lab-kpi{border-radius:2px}
