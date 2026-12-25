@@ -10,8 +10,8 @@ Cette édition présente 10 projets, 5 laboratoires SQLite et 30 requêtes test�
 
 - `index.html` et `en/index.html` : accueil français et anglais.
 - `assets/css/base.css` : système visuel commun et styles des études.
-- `assets/css/studio.css` : accueil Studio et observatoire.
-- `assets/js/` : contrôles du studio, laboratoire financier, observatoire, navigation des études et moteur SQL.
+- `assets/css/studio.css` : en-tête, pied de page, accueil et études harmonisés.
+- `assets/js/` : contrôles partagés (menu/thème), laboratoire financier, observatoire et moteur SQL.
 - `projets/` : huit études locales (HTML, sources, données et résultats), complétées par les rapports externes publics.
 - `vendor/` : moteur SQLite sql.js 1.13.0 et licence MIT, hébergé localement.
 - `docs/` : benchmark, sources, présentation GitHub et sources HTML d'impression des CV.
@@ -28,3 +28,7 @@ Ouvrir http://localhost:8000/ (ou /en/). Les laboratoires fonctionnent dans le n
 ## Validation
 
 [Tests actuels](QA-portfolio-studio.json) : navigation et filtres FR/EN, 30 requêtes WASM, données WDI, export, thèmes, affichage mobile et PDF. Le benchmark est [ici](docs/BENCHMARK-INTERNATIONAL-2027.md). Les versions historiques sont conservées dans la branche Git d'archive, sans encombrer la version active.
+
+Toutes les études emploient désormais le même en-tête, le même pied de page, la palette Studio, et une navigation entre études. Le thème sélectionné reste actif au passage d’une page à l’autre.
+
+Les études existantes en français restent identifiées comme telles dans le catalogue anglais. L’observatoire a une page FR et une page EN reliées directement par le sélecteur de langue.
