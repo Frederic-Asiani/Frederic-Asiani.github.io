@@ -1,6 +1,6 @@
 # Data Analytics Studio 2027 — Freddy Asiani
 
-[Version actuelle · V21](https://frederic-asiani.github.io/index.html) | [English portfolio](https://frederic-asiani.github.io/en/)
+[Version actuelle · V22](https://frederic-asiani.github.io/index.html) | [English portfolio](https://frederic-asiani.github.io/en/)
 
 **Finance & politiques publiques | Data Analyst certifié Google | Économiste**
 
@@ -12,9 +12,9 @@ Cette édition présente 13 projets, 5 laboratoires SQLite et 30 requêtes test�
 
 1. [Rapport Power BI interactif](https://frederic-asiani.github.io/projets/06-powerbi/) : rapport public d'origine.
 2. [Tableau de bord bancaire Excel](https://frederic-asiani.github.io/projets/05-analyse-bancaire-excel/) : synthèse agrégée anonymisée, 500 clients et 20 agences ; origine non établie.
-3. [Politique monétaire et budgétaire en RDC](https://mpra.ub.uni-muenchen.de/101255/) : recherche, modèle VAR standard (MPRA, 2020).
+3. [SQL appliqué à la data analyse — édition révisée](docs/presentations/SQL-For-Data-Freddy-Asiani-2026-Revision.pdf) : 32 diapositives, original et source LaTeX accessibles.
 
-[Voir les trois travaux sélectionnés](https://frederic-asiani.github.io/index.html#selection).
+[Voir les trois travaux sélectionnés](https://frederic-asiani.github.io/index.html#selection). Les travaux de recherche historiques restent accessibles dans la rubrique [Recherche et publications](https://frederic-asiani.github.io/index.html#publications).
 
 ## Présentations pédagogiques LaTeX
 
