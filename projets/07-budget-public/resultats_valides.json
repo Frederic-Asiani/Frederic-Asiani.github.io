@@ -1,0 +1,168 @@
+{
+  "1": {
+    "colonnes": [
+      "budget_prevu_usd",
+      "depenses_usd",
+      "ecart_usd",
+      "execution_pct"
+    ],
+    "lignes": [
+      [
+        98000,
+        94300,
+        -3700,
+        96.22
+      ]
+    ]
+  },
+  "2": {
+    "colonnes": [
+      "secteur",
+      "budget_prevu_usd",
+      "depenses_usd",
+      "ecart_usd"
+    ],
+    "lignes": [
+      [
+        "Infrastructures",
+        34000,
+        34000,
+        0
+      ],
+      [
+        "Éducation",
+        26000,
+        26000,
+        0
+      ],
+      [
+        "Santé",
+        38000,
+        34300,
+        -3700
+      ]
+    ]
+  },
+  "3": {
+    "colonnes": [
+      "secteur",
+      "trimestre",
+      "budget_prevu",
+      "depenses",
+      "ecart_usd"
+    ],
+    "lignes": [
+      [
+        "Infrastructures",
+        "T1",
+        16000,
+        18000,
+        2000
+      ],
+      [
+        "Éducation",
+        "T2",
+        14000,
+        14700,
+        700
+      ]
+    ]
+  },
+  "4": {
+    "colonnes": [
+      "trimestre",
+      "budget_prevu_usd",
+      "depenses_usd",
+      "execution_pct"
+    ],
+    "lignes": [
+      [
+        "T1",
+        46000,
+        46000,
+        100.0
+      ],
+      [
+        "T2",
+        52000,
+        48300,
+        92.88
+      ]
+    ]
+  },
+  "5": {
+    "colonnes": [
+      "secteur",
+      "trimestre",
+      "objectif_physique",
+      "realise_physique",
+      "realisation_pct"
+    ],
+    "lignes": [
+      [
+        "Infrastructures",
+        "T1",
+        12,
+        9,
+        75.0
+      ],
+      [
+        "Infrastructures",
+        "T2",
+        14,
+        10,
+        71.43
+      ],
+      [
+        "Santé",
+        "T1",
+        300,
+        268,
+        89.33
+      ],
+      [
+        "Santé",
+        "T2",
+        320,
+        280,
+        87.5
+      ],
+      [
+        "Éducation",
+        "T1",
+        240,
+        216,
+        90.0
+      ],
+      [
+        "Éducation",
+        "T2",
+        260,
+        251,
+        96.54
+      ]
+    ]
+  },
+  "6": {
+    "colonnes": [
+      "id",
+      "libelle",
+      "type_transaction",
+      "montant_usd"
+    ],
+    "lignes": [
+      [
+        2,
+        "Fournisseur",
+        "DEBIT",
+        350
+      ],
+      [
+        5,
+        "Loyer",
+        "DEBIT",
+        420
+      ]
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "viewport": 1440,
+    "filters": "pass",
+    "csv": "pass",
+    "theme": "pass",
+    "overflow": false,
+    "js_errors": []
+  },
+  {
+    "viewport": 1024,
+    "filters": "pass",
+    "csv": "pass",
+    "theme": "pass",
+    "overflow": false,
+    "js_errors": []
+  },
+  {
+    "viewport": 390,
+    "filters": "pass",
+    "csv": "pass",
+    "theme": "pass",
+    "overflow": false,
+    "js_errors": []
+  },
+  {
+    "viewport": 320,
+    "filters": "pass",
+    "csv": "pass",
+    "theme": "pass",
+    "overflow": false,
+    "js_errors": []
+  },
+  {
+    "english": "pass"
+  },
+  {
+    "sql_lab": "01-surveillance-transactions",
+    "presets": 6,
+    "execution": "pass"
+  },
+  {
+    "sql_lab": "02-risque-credit",
+    "presets": 6,
+    "execution": "pass"
+  },
+  {
+    "sql_lab": "03-agences-clientele",
+    "presets": 6,
+    "execution": "pass"
+  },
+  {
+    "sql_lab": "04-stocks-commerce",
+    "presets": 6,
+    "execution": "pass"
+  },
+  {
+    "sql_lab": "07-budget-public",
+    "presets": 6,
+    "execution": "pass"
+  }
+]

@@ -56,7 +56,7 @@ async function init(){try{
  ui.run.addEventListener('click',executeSQL);ui.reset.addEventListener('click',()=>{ui.editor.value=presets[currentIndex].sql;if(db)executeSQL();else showPreview();});ui.export.addEventListener('click',downloadCSV);
  if(typeof window.initSqlJs!=='function')throw new Error('Le moteur SQLite WebAssembly n’a pas pu être chargé. Vérifiez votre connexion Internet.');
  setStatus('Initialisation de SQLite…','is-loading');
- const SQL=await window.initSqlJs({locateFile:file=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/'+file});
+ const SQL=await window.initSqlJs({locateFile:file=>'../../vendor/'+file});
  const dbRes=await fetch(root.dataset.database);if(!dbRes.ok)throw new Error('Base SQLite introuvable ('+dbRes.status+').');
  const bytes=new Uint8Array(await dbRes.arrayBuffer());db=new SQL.Database(bytes);db.exec('PRAGMA query_only=ON;');
  ui.run.disabled=false;setStatus('SQLite prêt · 100 % navigateur','is-ready');executeSQL();
