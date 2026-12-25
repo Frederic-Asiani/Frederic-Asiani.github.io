@@ -1,6 +1,6 @@
-# Observatoire RDC | Croissance, revenu par habitant et accès à l’électricité
+# Observatoire RDC | Croissance, PIB réel par habitant et accès à l’électricité
 
-**Données publiques :** World Development Indicators (Banque mondiale), code pays COD, 2015–2024, extraction 25 décembre 2026 ; date de révision de l'API : 16 décembre 2026. L'année 2024 est la borne du jeu de données choisi, et non l'affirmation qu'aucune donnée plus récente n'existe.
+**Données publiques :** World Development Indicators (Banque mondiale), code pays COD, 2015–2024, extraction 25 décembre 2026 ; date de dernière mise à jour WDI signalée par l'API : 16 décembre 2026. L'année 2024 est la borne du jeu de données choisi, et non l'affirmation qu'aucune donnée plus récente n'existe.
 
 ## Question
 
@@ -16,7 +16,7 @@ Sources : [croissance](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?lo
 
 ## Reproduction
 
-`python extract.py` récupère les séries WDI, vérifie les codes pays/indicateurs, les 10 dates uniques et l'absence de valeurs manquantes sur cette fenêtre, puis écrit `wdi.csv` et `wdi.json`. Le code R `analyse.R` utilise le CSV et reproduit les mesures descriptives. Les données enregistrées sont un instantané reproductible ; toute nouvelle extraction peut différer après révision.
+`python extract.py --output-dir snapshots/AAAA-MM-JJ` récupère les séries WDI, vérifie les codes pays/indicateurs, les 10 dates uniques et l'absence de valeurs manquantes sur cette fenêtre, puis écrit `wdi.csv` et `wdi.json` dans un nouveau répertoire de collecte. L'extracteur refuse d'écraser l'instantané publié ou un fichier existant. Comparer les révisions et recalculer les artefacts (graphiques, KPI, notes) avant une promotion du nouvel instantané. Le code R `analyse.R`, lancé dans le dossier du projet, utilise le CSV et reproduit les mesures descriptives. Les données enregistrées sont un instantané reproductible ; toute nouvelle extraction peut différer après révision.
 
 ### Résultats calculés à partir du CSV
 
