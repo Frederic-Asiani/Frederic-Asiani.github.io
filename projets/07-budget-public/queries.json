@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "name": "Execution globale",
+    "sql": "SELECT SUM(budget_prevu) AS budget_prevu_usd, SUM(depenses) AS depenses_usd, SUM(depenses-budget_prevu) AS ecart_usd, ROUND(100.0*SUM(depenses)/NULLIF(SUM(budget_prevu),0),2) AS execution_pct FROM budget_programmes;",
+    "row_count": 1
+  },
+  {
+    "id": "2",
+    "name": "Ecart par secteur",
+    "sql": "SELECT secteur, SUM(budget_prevu) AS budget_prevu_usd, SUM(depenses) AS depenses_usd, SUM(depenses-budget_prevu) AS ecart_usd FROM budget_programmes GROUP BY secteur ORDER BY ecart_usd DESC;",
+    "row_count": 3
+  },
+  {
+    "id": "3",
+    "name": "Depassements a examiner",
+    "sql": "SELECT secteur, trimestre, budget_prevu, depenses, depenses-budget_prevu AS ecart_usd FROM budget_programmes WHERE depenses>budget_prevu ORDER BY ecart_usd DESC;",
+    "row_count": 2
+  },
+  {
+    "id": "4",
+    "name": "Execution par trimestre",
+    "sql": "SELECT trimestre, SUM(budget_prevu) AS budget_prevu_usd, SUM(depenses) AS depenses_usd, ROUND(100.0*SUM(depenses)/NULLIF(SUM(budget_prevu),0),2) AS execution_pct FROM budget_programmes GROUP BY trimestre ORDER BY trimestre;",
+    "row_count": 2
+  },
+  {
+    "id": "5",
+    "name": "Realisation physique par secteur",
+    "sql": "SELECT secteur, trimestre, objectif_physique, realise_physique, ROUND(100.0*realise_physique/NULLIF(objectif_physique,0),2) AS realisation_pct FROM budget_programmes ORDER BY secteur,trimestre;",
+    "row_count": 6
+  },
+  {
+    "id": "6",
+    "name": "Filtrer les sorties de tresorerie",
+    "sql": "SELECT id, libelle, type_transaction, montant_usd FROM transactions WHERE montant_usd>=300 AND type_transaction='DEBIT' ORDER BY id;",
+    "row_count": 2
+  }
+]

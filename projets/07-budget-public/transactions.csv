@@ -1,0 +1,6 @@
+id,libelle,type_transaction,montant_usd
+1,Vente client,CREDIT,1200
+2,Fournisseur,DEBIT,350
+3,Transport,DEBIT,45
+4,Vente client,CREDIT,800
+5,Loyer,DEBIT,420
