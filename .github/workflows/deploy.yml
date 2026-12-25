@@ -1,4 +1,4 @@
-name: Publier portfolio V7
+name: Publish Data Analytics Studio
 
 on:
   push:
@@ -11,19 +11,27 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Recuperer les fichiers
+      - name: Checkout current source
         uses: actions/checkout@v5
 
-      - name: Extraire le portfolio
+      - name: Build static site from the current source
         run: |
+          set -eu
           mkdir -p site
-          unzip -q -o portfolio-v7.zip -d site
+          cp -R assets en projets vendor docs site/
+          cp index.html README.md GUIDE_SQL_INTERACTIF.md DEPLOIEMENT_GITHUB.md QA-portfolio-studio.json robots.txt sitemap.xml .nojekyll CV-Freddy-Asiani-FR.pdf CV-Freddy-Asiani-EN.pdf site/
           test -f site/index.html
-          test -f site/sql-lab.js
+          test -f site/en/index.html
+          test -f site/assets/css/base.css
+          test -f site/assets/css/studio.css
+          test -f site/assets/js/sql-lab.js
+          test -f site/vendor/sql-wasm.wasm
+          test ! -e site/portfolio-v7.zip
+          test ! -e site/styles.css
+          test ! -e site/premium.css
 
-      - name: Publier GitHub Pages
+      - name: Publish GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
