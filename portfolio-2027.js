@@ -78,7 +78,7 @@
    currentCode="SELECT secteur, trimestre, budget_prevu, depenses,\n       objectif_physique, realise_physique\nFROM budget_programmes"+(clauses.length?'\nWHERE '+clauses.join('\n  AND '):'')+"\nORDER BY secteur, trimestre;";
   }
   $('#lab-sql').textContent=currentCode;
-  $('#lab-rowcount').textContent=t(currentRows.length+' lignes filtrées',currentRows.length+' filtered rows');
+  $('#lab-rowcount').textContent=t(currentRows.length+(currentRows.length===1?' ligne filtrée':' lignes filtrées'),currentRows.length+(currentRows.length===1?' filtered row':' filtered rows'));
   $('#lab-copy-status').textContent='';
  }
  document.querySelectorAll('.lab-tab').forEach(b=>{b.addEventListener('click',()=>modeSetup(b.dataset.mode));b.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();modeSetup(b.dataset.mode==='finance'?'budget':'finance');document.querySelector('.lab-tab[aria-selected=true]').focus()}})});

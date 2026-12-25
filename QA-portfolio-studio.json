@@ -1,0 +1,71 @@
+[
+  {
+    "viewport": 1440,
+    "catalog_search_filters": "pass",
+    "official_wdi_controls_export": "pass",
+    "cash_and_budget_lab": "pass",
+    "theme": "pass",
+    "research_search": "pass",
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "viewport": 1024,
+    "catalog_search_filters": "pass",
+    "official_wdi_controls_export": "pass",
+    "cash_and_budget_lab": "pass",
+    "theme": "pass",
+    "research_search": "pass",
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "viewport": 390,
+    "catalog_search_filters": "pass",
+    "official_wdi_controls_export": "pass",
+    "cash_and_budget_lab": "pass",
+    "theme": "pass",
+    "research_search": "pass",
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "viewport": 320,
+    "catalog_search_filters": "pass",
+    "official_wdi_controls_export": "pass",
+    "cash_and_budget_lab": "pass",
+    "theme": "pass",
+    "research_search": "pass",
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "english_full_portfolio": "pass"
+  },
+  {
+    "observatory_standalone_fr_en": "pass"
+  },
+  {
+    "sql_lab": "01-surveillance-transactions",
+    "six_presets": "pass"
+  },
+  {
+    "sql_lab": "02-risque-credit",
+    "six_presets": "pass"
+  },
+  {
+    "sql_lab": "03-agences-clientele",
+    "six_presets": "pass"
+  },
+  {
+    "sql_lab": "04-stocks-commerce",
+    "six_presets": "pass"
+  },
+  {
+    "sql_lab": "07-budget-public",
+    "six_presets": "pass"
+  },
+  {
+    "profile_pdf_fr_en": "pass"
+  }
+]

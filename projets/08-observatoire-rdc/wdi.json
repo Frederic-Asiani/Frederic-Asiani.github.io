@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "country": "COD",
+    "source": "World Development Indicators (World Bank)",
+    "extraction_date": "2026-12-25",
+    "coverage": "2015–2024",
+    "series": {
+      "gdp_growth": {
+        "code": "NY.GDP.MKTP.KD.ZG",
+        "name": "GDP growth (annual %)",
+        "url": "https://api.worldbank.org/v2/country/COD/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2015:2024&per_page=100&source=2",
+        "source_last_updated": "2026-12-16"
+      },
+      "gdp_pc": {
+        "code": "NY.GDP.PCAP.KD",
+        "name": "GDP per capita (constant 2015 US$)",
+        "url": "https://api.worldbank.org/v2/country/COD/indicator/NY.GDP.PCAP.KD?format=json&date=2015:2024&per_page=100&source=2",
+        "source_last_updated": "2026-12-16"
+      },
+      "electricity": {
+        "code": "EG.ELC.ACCS.ZS",
+        "name": "Access to electricity (% of population)",
+        "url": "https://api.worldbank.org/v2/country/COD/indicator/EG.ELC.ACCS.ZS?format=json&date=2015:2024&per_page=100&source=2",
+        "source_last_updated": "2026-12-16"
+      }
+    },
+    "methodology": "Each record is one annual observation in DRC. Missing values are not imputed; no forecasts. All sources subject to revisions."
+  },
+  "rows": [
+    {
+      "year": 2015,
+      "gdp_growth": 6.35973756164829,
+      "gdp_pc": 495.826633014883,
+      "electricity": 16.6
+    },
+    {
+      "year": 2016,
+      "gdp_growth": 0.393832798154563,
+      "gdp_pc": 480.461377880475,
+      "electricity": 17.3
+    },
+    {
+      "year": 2017,
+      "gdp_growth": 4.24121047272719,
+      "gdp_pc": 482.854682128541,
+      "electricity": 18
+    },
+    {
+      "year": 2018,
+      "gdp_growth": 6.07168870646615,
+      "gdp_pc": 495.312105711027,
+      "electricity": 18.7
+    },
+    {
+      "year": 2019,
+      "gdp_growth": 0.555384294580819,
+      "gdp_pc": 482.524295129472,
+      "electricity": 19.1
+    },
+    {
+      "year": 2020,
+      "gdp_growth": 0.775427992354622,
+      "gdp_pc": 470.852950000929,
+      "electricity": 20.1
+    },
+    {
+      "year": 2021,
+      "gdp_growth": 6.42961005647355,
+      "gdp_pc": 485.160805929784,
+      "electricity": 20.8
+    },
+    {
+      "year": 2022,
+      "gdp_growth": 9.31116944064918,
+      "gdp_pc": 513.512704372167,
+      "electricity": 21.5
+    },
+    {
+      "year": 2023,
+      "gdp_growth": 8.5334898318451,
+      "gdp_pc": 539.45912637913,
+      "electricity": 22.1
+    },
+    {
+      "year": 2024,
+      "gdp_growth": 6.1025294442863,
+      "gdp_pc": 554.117609962628,
+      "electricity": 22.5
+    }
+  ]
+}
