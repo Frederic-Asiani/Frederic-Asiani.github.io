@@ -13,8 +13,8 @@ try{
  picker.addEventListener('change',renderAgency);renderAgency();
  const metric=document.querySelector('#metric-mode');
  const drawMonthly=()=>{const target=document.getElementById('monthly-chart');target.replaceChildren();const key=metric.value;const values=d.evolution_mensuelle;const max=Math.max(1,...values.map(r=>Number(r[key]||0)));
- values.forEach(item=>{const row=make('div','dash-row');const name=make('span','dash-label',item.mois);const track=make('div','dash-track');const bar=make('span','dash-fill');bar.style.width=Math.max(2,Number(item[key])/max*100)+'%';track.append(bar);const value=make('span','dash-value',fmt(item[key]));row.append(name,track,value);target.append(row)});target.setAttribute('aria-label',values.map(v=>v.mois+': '+fmt(v[key])).join(', '));};
+ values.forEach(item=>{const row=make('div','dash-row');const name=make('span','dash-label',item.mois);const track=make('div','dash-track');const bar=make('span','dash-fill');bar.style.width=Math.max(0,Number(item[key])/max*100)+'%';track.append(bar);const value=make('span','dash-value',fmt(item[key]));row.append(name,track,value);target.append(row)});target.setAttribute('aria-label',values.map(v=>v.mois+': '+fmt(v[key])).join(', '));};
  metric.addEventListener('change',drawMonthly);drawMonthly();
- const target=document.getElementById('transaction-chart');d.types_transactions.forEach(r=>{const div=make('div','split-item');div.append(make('span','',r.type),make('strong','',fmt(r.nombre)),make('small','',fmt(r.montant)+' unités de volume'));target.append(div)});
+ const target=document.getElementById('transaction-chart');d.types_transactions.forEach(r=>{const div=make('div','split-item');div.append(make('span','',r.type),make('strong','',fmt(r.nombre)),make('small','',fmt(r.montant)+' unités (montant brut)'));target.append(div)});
  }catch(error){out.textContent='L’aperçu dynamique n’est pas disponible. Le fichier de synthèse Excel reste téléchargeable.';}
 })();

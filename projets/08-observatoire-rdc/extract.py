@@ -1,6 +1,6 @@
 """Reproduce the public WDI extract; no credentials required."""
 from pathlib import Path
-import csv,json,urllib.request,datetime
+import argparse,csv,json,urllib.request,datetime,math
 from concurrent.futures import ThreadPoolExecutor
 HERE=Path(__file__).parent
 CODES={'gdp_growth':'NY.GDP.MKTP.KD.ZG','gdp_pc':'NY.GDP.PCAP.KD','electricity':'EG.ELC.ACCS.ZS'}
@@ -14,13 +14,20 @@ def get(item):
  assert all(r['countryiso3code']=='COD' and r['indicator']['id']==code for r in data[1])
  assert len(values)==10 and sorted(values)==list(range(2015,2025))
  return key,code,url,values,data[0].get('lastupdated'),data[1][0]['indicator']['value']
+parser=argparse.ArgumentParser(description='Extract WDI series to a new snapshot directory without overwriting the published data.')
+parser.add_argument('--output-dir',type=Path,required=True,help='New empty directory for wdi.csv and wdi.json')
+args=parser.parse_args()
+DEST=args.output_dir.resolve()
+if DEST==HERE.resolve() or any((DEST/name).exists() for name in ('wdi.csv','wdi.json')):
+ parser.error('Choose a new snapshot directory; the published snapshot and existing files must not be overwritten.')
+DEST.mkdir(parents=True,exist_ok=True)
 with ThreadPoolExecutor(max_workers=3) as pool:
  out=list(pool.map(get,CODES.items()))
 rows=[{'year':year,**{key:values[year] for key,code,url,values,updated,name in out}} for year in range(2015,2025)]
-assert all(all(row.get(k) is not None for k in CODES) for row in rows)
+assert all(all(isinstance(row.get(k),(int,float)) and math.isfinite(row[k]) for k in CODES) for row in rows)
 meta={'country':'COD','source':'World Development Indicators (World Bank)','extraction_date':datetime.date.today().isoformat(),'coverage':'2015–2024','series':{key:{'code':code,'name':name,'url':url,'source_last_updated':updated} for key,code,url,values,updated,name in out},'methodology':'Each record is one annual observation in DRC. Missing values are not imputed; no forecasts. All sources subject to revisions.'}
-(HERE/'wdi.json').write_text(json.dumps({'metadata':meta,'rows':rows},ensure_ascii=False,indent=2),encoding='utf-8')
-with (HERE/'wdi.csv').open('w',encoding='utf-8',newline='') as f:
+(DEST/'wdi.json').write_text(json.dumps({'metadata':meta,'rows':rows},ensure_ascii=False,indent=2),encoding='utf-8')
+with (DEST/'wdi.csv').open('w',encoding='utf-8',newline='') as f:
  w=csv.DictWriter(f,fieldnames=['year',*CODES]);w.writeheader();w.writerows(rows)
 print(json.dumps(meta,ensure_ascii=False,indent=2))
 print(rows[0],rows[-1])

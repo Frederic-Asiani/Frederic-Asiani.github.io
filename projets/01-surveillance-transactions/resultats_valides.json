@@ -56,6 +56,12 @@
         "nb_operations": 232,
         "volume_usd": 55313.88,
         "ticket_moyen_usd": 238.42
+      },
+      {
+        "mois": "2026-09",
+        "nb_operations": 215,
+        "volume_usd": 43726.65,
+        "ticket_moyen_usd": 203.38
       }
     ]
   },
@@ -194,7 +200,7 @@
       {
         "pays": "Zambie",
         "nb_operations": 110,
-        "volume_usd": 27466.0
+        "volume_usd": 27466
       },
       {
         "pays": "Afrique du Sud",

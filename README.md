@@ -1,6 +1,6 @@
 # Data Analytics Studio 2027 — Freddy Asiani
 
-[Version actuelle · V22](https://frederic-asiani.github.io/index.html) | [English portfolio](https://frederic-asiani.github.io/en/)
+[Version actuelle](https://frederic-asiani.github.io/index.html) | [English portfolio](https://frederic-asiani.github.io/en/)
 
 **Finance & politiques publiques | Data Analyst certifié Google | Économiste**
 
@@ -10,8 +10,8 @@ Cette édition présente 13 projets, 5 laboratoires SQLite et 30 requêtes test�
 
 ## Sélection pour le recrutement
 
-1. [Rapport Power BI interactif](https://frederic-asiani.github.io/projets/06-powerbi/) : rapport public d'origine.
-2. [Tableau de bord bancaire Excel](https://frederic-asiani.github.io/projets/05-analyse-bancaire-excel/) : synthèse agrégée anonymisée, 500 clients et 20 agences ; origine non établie.
+1. [Rapport Power BI interactif](https://frederic-asiani.github.io/projets/06-powerbi/) : rapport public d'origine ; [contrôle de qualité](https://frederic-asiani.github.io/projets/06-powerbi/#qualite).
+2. [Tableau de bord bancaire Excel](https://frederic-asiani.github.io/projets/05-analyse-bancaire-excel/) : synthèse agrégée anonymisée, 500 clients et 20 agences ; origine non établie ; [contrôle de qualité](https://frederic-asiani.github.io/projets/05-analyse-bancaire-excel/#qualite).
 3. [SQL appliqué à la data analyse — édition révisée](docs/presentations/SQL-For-Data-Freddy-Asiani-2026-Revision.pdf) : 32 diapositives, original et source LaTeX accessibles.
 
 [Voir les trois travaux sélectionnés](https://frederic-asiani.github.io/index.html#selection). Les travaux de recherche historiques restent accessibles dans la rubrique [Recherche et publications](https://frederic-asiani.github.io/index.html#publications).
@@ -26,6 +26,15 @@ Les deux supports originaux de janvier 2026 (83 diapositives) sont conservés. L
 | Statistiques appliquées | [PDF 41 p.](docs/presentations/Stats-For-Data-Freddy-Asiani-2026.pdf) · [.tex](docs/presentations/Stats-For-Data-Freddy-Asiani-2026.tex) | [PDF 41 p.](docs/presentations/Stats-For-Data-Freddy-Asiani-2026-Revision.pdf) · [.tex](docs/presentations/Stats-For-Data-Freddy-Asiani-2026-Revision.tex) |
 
 [Notes de lecture et précisions](https://frederic-asiani.github.io/docs/presentations/notes-de-lecture.html).
+
+## Contrôles qualité (25 décembre 2026)
+
+Les résultats des 30 requêtes des cinq laboratoires SQL et les 18 exports CSV ont été rapprochés. Les études synthétiques Excel ont fait l'objet de 195 recalculs des scénarios de filtre. Les instantanés WDI et FMI ont été vérifiés, ainsi que deux sélections du rapport Power BI original ; les rapports Tableau ont fait l'objet d'une revue fondée sur les captures d'origine, sans validation de leurs données détaillées ni de leur interactivité. Ces contrôles documentent les limites **sans transformer les études pédagogiques en missions clients**.
+
+- [Power BI : vérification source et KPI](projets/06-powerbi/index.html#qualite)
+- [Excel bancaire : cohérence et rapprochements](projets/05-analyse-bancaire-excel/index.html#qualite)
+- [Tableau : revue des deux rapports](docs/audit-qualite-tableau.html)
+- Chaque étude locale comporte désormais une section « Contrôles, limites et recommandations » ; les données d'origine sont préservées.
 
 ## Architecture actuelle
 
