@@ -1,18 +1,10 @@
-# Déployer V10 sur GitHub Pages
+# Publication — Data Analytics Studio 2027
 
-Le dépôt `Frederic-Asiani/Frederic-Asiani.github.io` a un workflow `.github/workflows/deploy.yml` qui décompresse `portfolio-v7.zip` sur `main` pour publier sur `gh-pages`.
+Le dépôt est la source unique du site. Le workflow `.github/workflows/deploy.yml` copie les seuls fichiers de production dans `site/` puis publie sur la branche `gh-pages`. Pas d'archive ZIP intermédiaire, pas d'ancien fichier HTML/CSS à la racine.
 
-## Sur téléphone (Chrome)
-1. Télécharger l'archive spéciale **`portfolio-v7.zip`** (contenu = V10). Ne pas la décompresser.
-2. Ouvrir le dépôt GitHub, branche `main`.
-3. Supprimer **uniquement** l'ancien `portfolio-v7.zip`, puis créer un commit.
-4. `Add file` → `Upload files` et importer le nouveau ZIP portant le même nom.
-5. `Commit changes` sur `main`.
-6. Ouvrir `Actions`, vérifier le workflow `Publier portfolio V7`.
-7. Dans `Settings` → `Pages`, conserver `Deploy from a branch` → `gh-pages` → `/(root)`.
-8. Tester sur `https://frederic-asiani.github.io/?v=10`, menu, deux thèmes, projets SQL.
+1. Modifier les sources actives dans `main`.
+2. Tester localement via `python -m http.server 8000`.
+3. Contrôler l'exécution du workflow GitHub Actions et le site public.
+4. Ne pas changer la source GitHub Pages si elle fonctionne.
 
-**Ne pas téléverser l'archive descriptive V10 renommée au hasard**. Utiliser le fichier `portfolio-v7.zip` livré, prévu pour ton workflow. Ne rien modifier sur `gh-pages` directement ; c'est une branche générée.
-
-## Sur GitHub Desktop
-Extraire l'archive V10 complète (pas `portfolio-v7.zip`), copier les fichiers à la racine du dépôt cloné sans toucher à `.git` ou `.github`, puis Commit / Push. Toutefois le workflow continuera d'extraire l'archive `portfolio-v7.zip`; cette méthode nécessite donc également de mettre à jour l'archive dans `main`. La méthode mobile ci-dessus est la plus fiable dans ton cas.
+L'ancienne version complète est conservée dans la branche `archive/portfolio-v13-before-cleanup`. Les pages d'études en cours, les deux CV PDF, les jeux de données et le moteur SQL ont été préservés.

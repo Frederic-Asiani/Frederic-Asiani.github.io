@@ -67,5 +67,14 @@
   },
   {
     "profile_pdf_fr_en": "pass"
+  },
+  {
+    "cleanup": {
+      "local_html_links": "pass",
+      "visual_comparison": "7 screenshots pixel-identical to V13",
+      "active_stylesheets": 2,
+      "legacy_root_css_js_removed": true,
+      "archive_branch": "archive/portfolio-v13-before-cleanup"
+    }
   }
 ]
