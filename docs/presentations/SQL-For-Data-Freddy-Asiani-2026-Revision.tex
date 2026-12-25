@@ -1,0 +1,646 @@
+\documentclass[11pt]{beamer}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[provide=*,french]{babel}
+\usepackage[numbers]{natbib}
+\usepackage{ragged2e,graphicx,booktabs,tabularx,mathtools,listings}
+\hypersetup{
+    colorlinks=true,
+    citecolor=red,
+    linkcolor=red,
+    urlcolor=blue
+}
+
+\DeclareMathOperator*{\Argmax}{Arg\,max}
+\DeclareMathOperator*{\Argmin}{Arg\,min}
+
+\definecolor{gray}{gray}{0.9}
+\setbeamercovered{dynamic}
+\usecolortheme[named=cyan]{structure}
+\setbeamertemplate{caption}[numbered]
+\usetheme{Warsaw}
+\setbeamertemplate{page number in head/foot}[totalframenumber]
+% Warsaw, avec en-tête de section sur une ligne pour faciliter la lecture.
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{section in head/foot}{fg=white,bg=black}
+\setbeamercolor{title in head/foot}{fg=black,bg=cyan}
+\hypersetup{hidelinks}
+\setbeamertemplate{headline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1ex,leftskip=1em]{section in head/foot}%
+     \usebeamerfont{section in head/foot}\insertsectionhead
+  \end{beamercolorbox}%
+}
+
+% Packages spécifiques pour SQL
+\lstdefinelanguage{SQL}{
+    keywords={SELECT, FROM, WHERE, JOIN, ON, AND, OR, GROUP, BY, ORDER, CASE, WHEN, THEN, ELSE, END, AS, CREATE, TABLE, PRIMARY, KEY, FOREIGN, REFERENCES, INSERT, INTO, VALUES, LEFT, RIGHT, OVER, RANK, AVG, SUM, COUNT, DATE_TRUNC, EXTRACT, CURRENT_DATE, COALESCE},
+    keywordstyle=\color{blue}\bfseries,
+    ndkeywords={INT, VARCHAR, DECIMAL, DATE, CHAR},
+    ndkeywordstyle=\color{teal}\bfseries,
+    identifierstyle=\color{black},
+    sensitive=false,
+    comment=[l]{--},
+    morecomment=[s]{/*}{*/},
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    morestring=[b]',
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{white},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{black},
+    tabsize=2,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=true,
+    basicstyle=\scriptsize\ttfamily
+}
+
+% Document
+\title[SQL et Data Analysis]{SQL appliqué à la data analyse : \\ méthodes analytiques et cas pratiques en environnement financier}
+\author[\textbf{ASIANI M. Freddy}]{\textbf{ASIANI MUBIALA Freddy}}
+\institute[DATA ANALYST]{\textit{DATA ANALYST} \\ \url{https://frederic-asiani.github.io}}
+\date{Édition originale : 23 janvier 2026\\ Édition révisée : 25 décembre 2026\\ {\scriptsize Assistance technique à la révision ; original conservé.}}
+
+\begin{document}
+    % Page de titre
+    \begin{frame}[plain]
+        \titlepage
+
+    \end{frame}
+    
+    \begin{frame}{Table des matières}
+        \tableofcontents
+    \end{frame}
+    
+    %------------------------------------------------
+    \section{Références bibliographiques}
+    %------------------------------------------------
+    
+    \begin{frame}[allowframebreaks]{Références bibliographiques}
+        \footnotesize
+        
+        \begin{thebibliography}{99}
+            
+            \bibitem{codd1970}
+            Codd, E. F. (1970).
+            \newblock A Relational Model of Data for Large Shared Data Banks.
+            \newblock \emph{Communications of the ACM}, 13(6), 377--387.
+            
+            \bibitem{date2004}
+            Date, C. J. (2004).
+            \newblock \emph{An Introduction to Database Systems}.
+            \newblock Addison-Wesley.
+            
+            \bibitem{silberschatz2020}
+            Silberschatz, A., Korth, H. F., \& Sudarshan, S. (2020).
+            \newblock \emph{Database System Concepts}.
+            \newblock McGraw-Hill.
+            
+            \bibitem{melton2002}
+            Melton, J., \& Simon, A. R. (2002).
+            \newblock \emph{SQL: 1999 -- Understanding Relational Language Components}.
+            \newblock Morgan Kaufmann.
+            
+            \bibitem{kimball2013}
+            Kimball, R., \& Ross, M. (2013).
+            \newblock \emph{The Data Warehouse Toolkit}.
+            \newblock Wiley.
+            
+            \bibitem{inmon2005}
+            Inmon, W. H. (2005).
+            \newblock \emph{Building the Data Warehouse}.
+            \newblock Wiley.
+            
+            \bibitem{provost2013}
+            Provost, F., \& Fawcett, T. (2013).
+            \newblock \emph{Data Science for Business}.
+            \newblock O'Reilly Media.
+            
+            \bibitem{mishkin2018}
+            Mishkin, F. S. (2018).
+            \newblock \emph{The Economics of Money, Banking and Financial Markets}.
+            \newblock Pearson.
+            
+            \bibitem{basel2011}
+            Basel Committee on Banking Supervision (2011).
+            \newblock \emph{Basel III: A Global Regulatory Framework for More Resilient Banks}.
+            \newblock Bank for International Settlements.
+            
+        \end{thebibliography}
+        
+    \end{frame}
+    
+        % --- Explication des codes SQL utilisés ---
+    \section{Explication des requêtes SQL}
+    
+    \begin{frame}[allowframebreaks]{Comprendre les instructions SQL utilisées}
+        \justifying
+        
+        Cette diapositive explique les principales instructions SQL utilisées tout au long de l’article, ainsi que leur rôle dans le processus de data analyse.
+        
+        \vspace{0.3cm}
+        
+        \textbf{SELECT}  
+        Permet de sélectionner les variables (colonnes) nécessaires à l’analyse. Il constitue le point de départ de toute requête analytique.
+        
+        \vspace{0.2cm}
+        
+        \textbf{FROM}  
+        Indique la table principale à partir de laquelle les données sont extraites.
+        
+        \vspace{0.2cm}
+        
+        \textbf{JOIN / LEFT JOIN}  
+        Permettent de combiner plusieurs tables relationnelles.  
+        \begin{itemize}
+            \item \texttt{JOIN} : conserve uniquement les lignes ayant des correspondances.
+            \item \texttt{LEFT JOIN} : conserve tous les clients, même sans transactions.
+        \end{itemize}
+        
+        \vspace{0.2cm}
+        
+        \textbf{WHERE}  
+        Filtre les données selon des règles métier (année, type de transaction, montant positif).
+        
+        \vspace{0.2cm}
+        
+        \textbf{GROUP BY}  
+        Agrège les données par entité analytique (client, mois, compte) afin de produire des indicateurs synthétiques.
+        
+    \end{frame}
+    
+    
+    
+    \begin{frame}[allowframebreaks]{Résumé}
+        \footnotesize
+        \justifying
+        Le Structured Query Language (SQL) est l'outil fondamental de tout data analyst, permettant de transformer des données brutes en informations exploitables.
+        
+        Cet article propose une approche scientifique et pratique de SQL appliqué à la data analyse, en guidant le lecteur à travers l'ensemble du cycle analytique.  
+        
+        Les principales étapes couvertes sont :  
+        \begin{itemize}
+            \item Extraction des données : sélectionner et filtrer les informations pertinentes.
+            \item Nettoyage et préparation : corriger anomalies, valeurs manquantes et incohérences.
+            \item Transformation et agrégation : synthétiser les données pour produire des indicateurs clairs.
+            \item Analyse exploratoire (EDA) : détecter tendances, ruptures et comportements significatifs.
+            \item Production de KPI et indicateurs BI : générer des métriques prêtes à l’usage pour Power BI, Tableau ou tout autre outil de reporting.
+        \end{itemize}
+        
+        Chaque étape est illustrée par des exemples concrets et des requêtes SQL commentées, inspirés de situations réelles en banque, finance, ressources humaines et performance commerciale.
+        
+        Ce guide montre que SQL n’est pas seulement un langage d’accès, mais un véritable langage d’analyse stratégique.
+    \end{frame}
+    
+    
+    \begin{frame}{Mots-clés}
+        SQL, Data Analyse, Requêtes analytiques, Business Intelligence, KPI
+    \end{frame}
+    
+    \section{Introduction}
+    
+    \begin{frame}[allowframebreaks]{Introduction }
+        \footnotesize
+        \justifying
+        Dans les organisations modernes, les données constituent un actif stratégique.  
+        La majorité des informations structurées est stockée dans des bases relationnelles ou des data warehouses, qui centralisent les données issues de différents systèmes tels que la finance, les ressources humaines, les ventes ou les opérations.
+        
+        Le Structured Query Language (SQL) dépasse le rôle de simple langage d’accès : il devient un outil d’analyse complet, permettant de filtrer, agréger et explorer les données directement à la source.  
+        Cette capacité est essentielle pour produire des informations fiables et exploitables, qui soutiennent la prise de décision dans les organisations.
+        \\
+        Une analyse complète via SQL comprend plusieurs étapes clés :  
+        \begin{itemize}
+            \item Extraction : sélectionner et filtrer les données pertinentes selon des critères précis.
+            \item Nettoyage et préparation : corriger les erreurs, gérer les valeurs manquantes et standardiser les formats.
+            \item Transformation et agrégation : synthétiser les données pour obtenir des métriques significatives.
+            \item Analyse exploratoire (EDA) : détecter tendances, anomalies, ruptures ou comportements significatifs.
+            \item Production d’indicateurs décisionnels (KPI) : générer des métriques directement exploitables dans des outils de reporting et de Business Intelligence.
+        \end{itemize}
+        
+        L’objectif de cette étude est de montrer, à travers des exemples concrets, que SQL permet de réaliser une analyse complète, fiable et reproductible, allant de la donnée brute jusqu’aux indicateurs décisionnels essentiels pour la gestion et la stratégie.
+    \end{frame}
+    
+    \section{Contexte et jeu de données}
+    \begin{frame}[fragile, allowframebreaks]{Table Clients}
+        \footnotesize
+        \begin{lstlisting}[language=SQL]
+CREATE TABLE clients (
+id_client     INT        PRIMARY KEY,    
+nom           VARCHAR(100),             
+sexe          CHAR(1),                  
+date_naissance DATE,                    
+ville         VARCHAR(100)              
+);
+        \end{lstlisting}
+        
+        \small
+        \justifying
+        % Petit commentaire explicatif après le code SQL
+        Cette table sert de base pour stocker les informations clients. Les colonnes sont choisies pour illustrer
+        la diversité des données qu’un data analyst peut rencontrer dans des analyses réelles (identité, sexe, date
+        de naissance, localisation). Les clés primaires garantissent l’unicité de chaque client.
+    \end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Table Comptes}
+        \footnotesize
+        \begin{lstlisting}[language=SQL]
+CREATE TABLE comptes (
+id_compte     INT PRIMARY KEY, 
+id_client     INT,                      
+type_compte   VARCHAR(50),              
+date_ouverture DATE,                     
+FOREIGN KEY (id_client) REFERENCES clients(id_client) 
+);
+        \end{lstlisting}
+        
+        \small
+        \justifying
+        Cette table relie chaque compte à un client existant grâce à la clef etrangere id\_client. Elle
+        permet de stocker différents types de comptes et de suivre la date d'ouverture, essentielle pour
+        l'analyse des comportements financiers des clients.
+    \end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Table Transactions}
+        \footnotesize
+        \begin{lstlisting}[language=SQL]
+CREATE TABLE transactions (
+id_transaction INT PRIMARY KEY,
+id_compte INT,
+date_transaction DATE,
+montant DECIMAL(15,2),
+type_transaction VARCHAR(50),
+FOREIGN KEY (id_compte) REFERENCES comptes(id_compte) );
+        \end{lstlisting}
+        
+        \small
+        \justifying
+        Cette table permet de suivre toutes les operations financieres des clients. Le champ montant
+        peut contenir des valeurs positives ou negatives, ce qui permet de traiter depots et retraits.
+        L'association avec la table comptes via la cle etrangere assure l'integrite relationnelle.
+    \end{frame}
+    
+    
+    \begin{frame}[fragile, allowframebreaks]{Insertion de données clients}
+        \footnotesize
+        \begin{lstlisting}[language=SQL]
+INSERT INTO clients VALUES
+(1, 'Mukendi Jean', 'M', '1985-06-12', 'Kinshasa'),  
+(2, 'Lukusa Marie', 'F', '1990-03-25', 'Lubumbashi'), 
+(3, 'Kabeya Paul', 'M', '1978-11-02', 'Goma');        
+        \end{lstlisting}
+        
+        \small
+        \justifying
+        Ces enregistrements illustrent la creation de clients fictifs pour nos exemples.
+        Ils permettent de tester les requetes SQL d'extraction, d'aggregation et d'analyse
+        sans avoir besoin de vraies donnees sensibles. Chaque ligne correspond a un client unique
+        identifie par id\_client.
+    \end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Insertion de données comptes}
+        \footnotesize
+        \begin{lstlisting}[language=SQL]
+INSERT INTO comptes VALUES
+(101, 1, 'Courant', '2022-01-10'),  
+(102, 2, 'Epargne', '2023-04-05'),  
+(103, 3, 'Courant', '2021-09-18');  
+        \end{lstlisting}
+        
+        \small
+        \justifying
+        Ces enregistrements illustrent la creation de comptes pour nos clients exemples. 
+        Chaque compte est associe a un client existant via id\_client, et contient le type de compte 
+        (Courant ou Epargne) ainsi que la date d'ouverture. Cette structure permet ensuite de 
+        realiser des analyses transactionnelles et comportementales par type de compte.
+    \end{frame}
+    
+    
+    \begin{frame}[fragile, allowframebreaks]{Insertion de données transactions}
+        \footnotesize
+        \begin{lstlisting}[language=SQL]
+INSERT INTO transactions VALUES
+(1001, 101, '2024-01-15', 1500.00, 'Depot'),    
+(1002, 101, '2024-02-20', -200.00, 'Retrait'),  
+(1003, 102, '2024-03-10', 800.00, 'Depot'),     
+(1004, 103, '2024-03-18', 1200.00, 'Depot'),    
+(1005, 103, '2024-04-05', NULL, 'Depot');       
+        \end{lstlisting}
+        
+        \small
+        \justifying
+        Ces transactions illustrent differents cas recontres en entreprise :
+        depots positifs, retraits (valeurs negatives) et valeurs manquantes (NULL). 
+        Elles permettent de tester les requetes SQL d'extraction, de filtrage, de 
+        nettoyage et d'aggregation. Cette diversité de donnees rend les exemples
+        plus proches des situations reelles rencontrees par les data analysts.
+    \end{frame}
+    
+    
+    % --- Étapes analytiques ---
+    \section{Étapes analytiques}
+    
+    \begin{frame}[fragile, allowframebreaks]{Extraction des données}
+        \footnotesize
+        \begin{lstlisting}[language=SQL]
+SELECT 
+t.id_transaction,          
+t.date_transaction,        
+t.montant,                 
+t.type_transaction,       
+c.type_compte              
+FROM transactions t
+JOIN comptes c 
+ON t.id_compte = c.id_compte  
+WHERE c.type_compte = 'Courant'  
+AND EXTRACT(YEAR FROM t.date_transaction) = 2024;  
+        \end{lstlisting}
+        
+        \small
+        \justifying
+        Cette requête illustre la première étape de l'analyse : extraire une population
+        pertinente de données. Elle combine un JOIN pour relier transactions et comptes,
+        et des filtres pour ne conserver que les transactions de 2024 sur les comptes courants. 
+        Ceci constitue la base pour toutes les analyses ultérieures, garantissant que
+        seules les informations pertinentes sont utilisées.
+    \end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Nettoyage des données}
+\footnotesize
+\begin{lstlisting}[language=SQL]
+SELECT * FROM transactions
+WHERE montant IS NULL;
+
+SELECT * FROM transactions
+WHERE (type_transaction = 'Depot' AND montant <= 0)
+   OR (type_transaction = 'Retrait' AND montant >= 0);
+\end{lstlisting}
+\small
+Un retrait négatif est valide. Le premier contrôle isole les montants manquants ;
+le second signale une incohérence de signe selon le type. On conserve les valeurs
+NULL jusqu'à justification métier. SQL ignore NULL dans SUM et AVG ; indiquer
+aussi le nombre de montants connus.
+\end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Transformation et agrégation des données}
+\footnotesize
+\begin{lstlisting}[language=SQL]
+SELECT cl.id_client, cl.nom,
+       COUNT(t.id_transaction) AS nb_transactions,
+       COUNT(t.montant) AS nb_montants_connus,
+       SUM(t.montant) AS flux_net,
+       SUM(ABS(t.montant)) AS volume_brut
+FROM clients cl
+JOIN comptes c ON cl.id_client = c.id_client
+JOIN transactions t ON c.id_compte = t.id_compte
+GROUP BY cl.id_client, cl.nom;
+\end{lstlisting}
+\small
+Le flux net additionne les montants signés ; le volume brut additionne leurs
+valeurs absolues. Les montants manquants restent exclus des sommes et le nombre
+de montants connus signale la couverture de l'indicateur.
+\end{frame}
+    
+    
+    \begin{frame}[fragile, allowframebreaks]{Analyse exploratoire des données (EDA)}
+\footnotesize
+\begin{lstlisting}[language=SQL]
+SELECT DATE_FORMAT(date_transaction, '%Y-%m') AS mois,
+       COUNT(*) AS nb_transactions,
+       COUNT(montant) AS nb_montants_connus,
+       SUM(montant) AS flux_net
+FROM transactions
+GROUP BY DATE_FORMAT(date_transaction, '%Y-%m')
+ORDER BY mois;
+\end{lstlisting}
+\small
+La série mensuelle permet de repérer des variations. Un flux net négatif peut
+être légitime ; un mois composé uniquement de montants manquants renvoie NULL,
+pas zéro. Les exemples utilisent la syntaxe MySQL.
+\end{frame}
+    
+    \section{Analyses avancées et production de KPI}
+    \begin{frame}[fragile, allowframebreaks]{Classement des clients par volume de transactions}
+        \begin{lstlisting}[language=SQL]
+SELECT id_client,
+volume_total,
+RANK() OVER (ORDER BY volume_total DESC) AS rang_client
+FROM (
+SELECT cl.id_client,
+SUM(ABS(t.montant)) AS volume_total
+FROM clients cl
+JOIN comptes c 
+ON cl.id_client = c.id_client
+JOIN transactions t 
+ON c.id_compte = t.id_compte
+GROUP BY cl.id_client
+) sous_requete;
+        \end{lstlisting}
+        \justifying
+        Les fonctions analytiques, telles que RANK(), permettent de générer des classements précis et dynamiques directement dans SQL.  
+        Cela simplifie les analyses comparatives et évite d’utiliser des outils statistiques externes.
+    \end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Production de KPI : dépôt moyen}
+\begin{lstlisting}[language=SQL]
+SELECT AVG(montant) AS depot_moyen
+FROM transactions
+WHERE type_transaction = 'Depot' AND montant > 0;
+\end{lstlisting}
+\justifying
+Le montant moyen des dépôts connus et positifs est un indicateur d'activité
+bancaire. Il ne représente ni le revenu du client ni le chiffre d'affaires de
+la banque. Documenter la période et l'exclusion des valeurs manquantes.
+\end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{KPI mensuel pour tableau de bord BI}
+\begin{lstlisting}[language=SQL]
+SELECT DATE_FORMAT(date_transaction, '%Y-%m') AS mois,
+       COUNT(*) AS nb_transactions,
+       COUNT(montant) AS nb_montants_connus,
+       SUM(montant) AS flux_net,
+       SUM(ABS(montant)) AS volume_brut
+FROM transactions
+GROUP BY DATE_FORMAT(date_transaction, '%Y-%m')
+ORDER BY mois;
+\end{lstlisting}
+\justifying
+Le tableau de bord distingue nombre de transactions, flux net, volume brut
+et couverture des montants. Aucun de ces deux flux ne constitue le chiffre
+d'affaires de la banque.
+\end{frame}
+    
+    \section{Cas bancaire avancé : segmentation, churn et scoring}
+    \footnotesize
+    \begin{frame}[fragile, allowframebreaks]{Segmentation des clients selon l'activité financière}
+        \begin{lstlisting}[language=SQL]
+SELECT cl.id_client,
+cl.nom,
+SUM(t.montant) AS depots_annuels,  
+CASE
+WHEN SUM(t.montant) > 2000 THEN 'Forte activite'
+WHEN SUM(t.montant) BETWEEN 1000 AND 2000 THEN 'Activite moyenne'
+ELSE 'Faible activite'
+END AS segment_client 
+FROM clients cl
+JOIN comptes c ON cl.id_client = c.id_client
+JOIN transactions t ON c.id_compte = t.id_compte
+WHERE t.type_transaction = 'Depot' AND t.montant > 0  
+AND YEAR(t.date_transaction) = 2024  
+GROUP BY cl.id_client, cl.nom
+ORDER BY depots_annuels DESC;  
+        \end{lstlisting}
+        \justifying
+        Cette segmentation des dépôts (non une mesure de rentabilité) permet de :  
+        
+    \end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Segmentation des clients selon l'activité financière - Suite}
+        \footnotesize
+        \begin{itemize}
+            \item Identifier les clients à niveau élevé de dépôts et leur proposer des offres personnalisées.
+            \item Prioriser les actions de suivi pour les clients à activité moyenne ou faible.
+            \item Intégrer ces segments directement dans les tableaux de bord BI pour analyse décisionnelle.
+        \end{itemize}
+    \end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Détection du churn (clients inactifs)}
+\begin{lstlisting}[language=SQL]
+SELECT cl.id_client, cl.nom,
+       MAX(t.date_transaction) AS derniere_transaction,
+       DATEDIFF('2024-12-31', MAX(t.date_transaction))
+           AS jours_inactivite
+FROM clients cl
+LEFT JOIN comptes c ON cl.id_client = c.id_client
+LEFT JOIN transactions t ON c.id_compte = t.id_compte
+  AND t.date_transaction <= '2024-12-31'
+GROUP BY cl.id_client, cl.nom
+HAVING MAX(t.date_transaction) IS NULL
+   OR DATEDIFF('2024-12-31', MAX(t.date_transaction)) > 180;
+\end{lstlisting}
+\small
+Date d'arrêté fixe (31/12/2024). Sans transaction, la durée reste NULL :
+distinguer ces clients de ceux dont l'inactivité dépasse 180 jours.
+Signal de suivi, pas preuve de résiliation.
+\end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Scoring pédagogique : niveau d’activité}
+\begin{lstlisting}[language=SQL]
+SELECT id_client, nom, depots_annuels,
+CASE WHEN depots_annuels > 2000 THEN 2
+     WHEN depots_annuels >= 1000 THEN 1
+     ELSE 0 END AS score_activite
+FROM (
+ SELECT cl.id_client, cl.nom,
+        SUM(t.montant) AS depots_annuels
+ FROM clients cl
+ JOIN comptes c ON cl.id_client = c.id_client
+ JOIN transactions t ON c.id_compte = t.id_compte
+ WHERE t.type_transaction = 'Depot'
+   AND t.montant > 0 AND YEAR(t.date_transaction)=2024
+ GROUP BY cl.id_client, cl.nom
+) AS s;
+\end{lstlisting}
+\small
+Seuils illustratifs de niveau de dépôts. Ce score n'est pas un modèle de
+défaut, de solvabilité ou de décision de crédit.
+\end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Vue SQL pour Power BI}
+\begin{lstlisting}[language=SQL]
+CREATE VIEW vue_kpi_clients AS
+SELECT cl.id_client, cl.nom,
+       COUNT(t.id_transaction) AS nb_transactions,
+       COUNT(t.montant) AS nb_montants_connus,
+       SUM(t.montant) AS flux_net,
+       SUM(ABS(t.montant)) AS volume_brut,
+       AVG(CASE WHEN t.type_transaction='Depot'
+    AND t.montant>0 THEN t.montant END)
+           AS depot_moyen
+FROM clients cl
+JOIN comptes c ON cl.id_client = c.id_client
+JOIN transactions t ON c.id_compte = t.id_compte
+GROUP BY cl.id_client, cl.nom;
+\end{lstlisting}
+\small
+La vue centralise les définitions des KPI. Contrôler la couverture des
+données et les filtres de période avant utilisation dans Power BI ou Tableau.
+\end{frame}
+    
+    
+    \begin{frame}[fragile]{Optimisation et bonnes pratiques SQL}
+\footnotesize
+\begin{lstlisting}[language=SQL]
+CREATE INDEX idx_transactions_date ON transactions(date_transaction);
+CREATE INDEX idx_transactions_compte ON transactions(id_compte);
+\end{lstlisting}
+\begin{enumerate}
+\item Filtrer les populations nécessaires (WHERE et périodes).
+\item Sélectionner les colonnes utiles ; contrôler les jointures.
+\item Réutiliser des vues pour documenter les définitions des KPI.
+\item Consulter le plan avec EXPLAIN ; mesurer avant/après.
+\end{enumerate}
+Les index peuvent accélérer certaines lectures, mais ont un coût en
+stockage et en écritures. Vérifier la pertinence selon les requêtes.
+\end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Analyse des retraits par client}
+\begin{lstlisting}[language=SQL]
+SELECT cl.id_client, cl.nom,
+       SUM(ABS(t.montant)) AS retraits_connus
+FROM clients cl
+JOIN comptes c ON cl.id_client = c.id_client
+JOIN transactions t ON c.id_compte = t.id_compte
+WHERE t.type_transaction='Retrait' AND t.montant < 0
+GROUP BY cl.id_client, cl.nom;
+\end{lstlisting}
+\small
+Cette requête totalise des retraits valides connus ; elle ne mesure pas
+l'exposition au risque de crédit. Pour celle-ci, il faut notamment les
+encours de prêts, les échéances et l'historique des remboursements.
+\end{frame}
+    
+    \begin{frame}[fragile, allowframebreaks]{Classes de montants retirés}
+\begin{lstlisting}[language=SQL]
+SELECT id_client, nom, retraits_connus,
+CASE WHEN retraits_connus > 1500 THEN 'Eleves'
+     WHEN retraits_connus >= 500 THEN 'Moderes'
+     ELSE 'Faibles' END AS classe_retraits
+FROM (
+ SELECT cl.id_client, cl.nom,
+        SUM(ABS(t.montant)) AS retraits_connus
+ FROM clients cl
+ JOIN comptes c ON cl.id_client = c.id_client
+ JOIN transactions t ON c.id_compte = t.id_compte
+ WHERE t.type_transaction='Retrait' AND t.montant<0
+ GROUP BY cl.id_client, cl.nom
+) s;
+\end{lstlisting}
+\small
+Les seuils classent le montant des retraits observés, pas le risque de défaut.
+Un client sans retrait connu n'est pas dans cette population. Ne pas utiliser
+ces classes pour accorder ou refuser un crédit.
+\end{frame}
+    
+    \begin{frame}{Conclusion}
+        \small
+        \justifying
+        SQL s’impose comme un outil à la fois scientifique et opérationnel pour la data analyse.  
+        Il permet de maîtriser l’intégralité du cycle analytique, depuis l’extraction et le nettoyage des données jusqu’à leur transformation, l’analyse exploratoire et la production d’indicateurs décisionnels (KPI).  
+        
+        La maîtrise de SQL offre aux data analysts modernes la capacité de générer des analyses fiables, reproductibles et immédiatement exploitables pour la prise de décision stratégique.  
+        En résumé, SQL n’est pas seulement un langage d’accès aux données : c’est un véritable levier analytique et stratégique dans tout environnement professionnel basé sur la donnée.
+    \end{frame}
+    
+
+    
+    
+\end{document}
