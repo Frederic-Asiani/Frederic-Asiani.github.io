@@ -8,8 +8,8 @@
  const moon=icon('<path d="M20.8 14.4A9 9 0 019.6 3.2 9 9 0 1020.8 14.4Z"/>');
  const hamburger=icon('<path d="M4 6h16M4 12h16M4 18h16"/>'), close=icon('<path d="m6 6 12 12M18 6 6 18"/>');
  if(theme){
-  const refresh=()=>{const dark=doc.documentElement.dataset.theme==='dark';theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('aria-label',dark?tr('Activer le thème clair','Switch to light theme'):tr('Activer le thème sombre','Switch to dark theme'));theme.innerHTML=dark?sun:moon;const m=doc.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#071622':'#f4f7fa'};
-  refresh();theme.addEventListener('click',()=>{const next=doc.documentElement.dataset.theme==='dark'?'light':'dark';doc.documentElement.dataset.theme=next;doc.documentElement.style.colorScheme=next;try{localStorage.setItem('asiani-color-theme',next)}catch{}refresh();});
+  const refresh=()=>{const dark=doc.documentElement.dataset.theme==='dark';theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('aria-label',dark?tr('Activer le thème clair','Switch to light theme'):tr('Activer le thème sombre','Switch to dark theme'));theme.innerHTML=dark?sun:moon;const m=doc.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#18232c':'#fafaf8'};
+  refresh();theme.addEventListener('click',()=>{const next=doc.documentElement.dataset.theme==='dark'?'light':'dark';doc.documentElement.dataset.theme=next;doc.documentElement.style.colorScheme=next;try{localStorage.setItem('asiani-editorial-theme',next)}catch{}refresh();});
  }
  if(menu&&nav){
   const open=v=>{menu.innerHTML=v?close:hamburger;nav.classList.toggle('is-open',v);menu.setAttribute('aria-expanded',String(v));menu.setAttribute('aria-label',v?tr('Fermer le menu','Close menu'):tr('Ouvrir le menu','Open menu'));};
