@@ -18,21 +18,22 @@
   const raw=(max0-min0||1)/4,mag=10**Math.floor(Math.log10(raw)),units=raw/mag,step=(units<=1?1:units<=2?2:units<=5?5:10)*mag;
   const min=Math.floor(min0/step)*step,max=Math.ceil(max0/step)*step||step;
   const scaleX=i=>L+(rows.length===1?w/2:i*w/(rows.length-1)),scaleY=v=>T+h-(v-min)/(max-min)*h;
-  const y0=scaleY(0);
+  
   svg.append(S('title',{},cfg[k].title+' — '+rows[0].year+'–'+rows.at(-1).year));
   svg.append(S('desc',{},rows.map(x=>x.year+': '+fmt(x[k],cfg[k].digits)+' '+cfg[k].unit).join('; ')));
   for(let v=min;v<=max+step/100;v+=step){
-   const y=scaleY(v);svg.append(S('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'var(--studio-line)','stroke-width':1}));svg.append(S('text',{x:L-10,y:y+4,fill:'currentColor','font-size':12,'text-anchor':'end'},fmt(v,step>=1?0:1)));
+   const y=scaleY(v);svg.append(S('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#d7e0e4','stroke-width':1}));svg.append(S('text',{x:L-10,y:y+4,fill:'#435963','font-size':12,'text-anchor':'end'},fmt(v,step>=1?0:1)));
   }
+  svg.append(S('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#8da1a9','stroke-width':1}));
+  svg.append(S('line',{x1:L,y1:scaleY(0),x2:W-R,y2:scaleY(0),stroke:'#8da1a9','stroke-width':1}));
   const points=rows.map((x,i)=>[scaleX(i),scaleY(x[k])]);
   if(points.length>1){
    const p=points.map((x,i)=>(i?'L':'M')+x.join(',')).join(' ');
-   svg.append(S('path',{d:p+' L'+points.at(-1)[0]+','+y0+' L'+points[0][0]+','+y0+' Z',fill:'var(--studio-glow)',opacity:'.7'}));
-   svg.append(S('path',{d:p,fill:'none',stroke:'#00a9d0','stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'}));
+   svg.append(S('path',{d:p,fill:'none',stroke:'#126b82','stroke-width':2.2,'stroke-linejoin':'round','stroke-linecap':'round'}));
   }
   points.forEach((p,i)=>{
-   if(rows.length<=6||i===0||i===rows.length-1||i%2===0)svg.append(S('text',{x:p[0],y:H-16,fill:'currentColor','font-size':12,'text-anchor':'middle'},String(rows[i].year)));
-   const c=S('circle',{cx:p[0],cy:p[1],r:i===rows.length-1?5:4,fill:'#00a9d0',stroke:'var(--studio-card)','stroke-width':2,tabindex:0,'aria-label':rows[i].year+': '+fmt(rows[i][k],cfg[k].digits)+' '+cfg[k].unit});
+   if(rows.length<=6||i===0||i===rows.length-1||i%2===0)svg.append(S('text',{x:p[0],y:H-16,fill:'#435963','font-size':12,'text-anchor':'middle'},String(rows[i].year)));
+   const c=S('circle',{cx:p[0],cy:p[1],r:i===rows.length-1?5:4,fill:'#126b82',stroke:'#ffffff','stroke-width':2,tabindex:0,'aria-label':rows[i].year+': '+fmt(rows[i][k],cfg[k].digits)+' '+cfg[k].unit});
    const show=()=>$('#obs-point').textContent=rows[i].year+' · '+fmt(rows[i][k],cfg[k].digits)+' '+cfg[k].unit;
    c.append(S('title',{},rows[i].year+': '+fmt(rows[i][k],cfg[k].digits)+' '+cfg[k].unit));
    c.addEventListener('focus',show);c.addEventListener('pointerenter',show);svg.append(c)
